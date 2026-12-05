@@ -1,0 +1,159 @@
+---
+title: Como dividir peças grandes com conectores no PrusaSlicer
+description: Veja como dividir um modelo maior que a mesa da impressora no PrusaSlicer, posicionar conectores e conferir o encaixe antes de imprimir.
+pubDate: 2026-12-07T18:00:00-03:00
+category: impressao-3d
+tags:
+  - PrusaSlicer
+  - impressão 3D
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Bambu Lab PLA Lite preto 1 kg
+    brand: Bambu Lab
+    image: /images/produtos/bambu-lab-pla-lite-black.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0FR72395F?tag=nerdcaseiro-20
+    pros:
+      - Exemplo de filamento PLA para amostras e protótipos leves
+      - Use o mesmo lote na amostra e na peça final
+    cons:
+      - Confira o diâmetro, o perfil do filamento e o carretel
+      - A tolerância precisa ser testada na impressora
+faq:
+  - question: Posso cortar um STL sem editar o projeto no CAD?
+    answer: Sim. A ferramenta de corte do PrusaSlicer trabalha sobre o modelo importado. Mantenha uma cópia do arquivo original e salve o projeto cortado em 3MF.
+  - question: Quantos conectores eu devo usar na emenda?
+    answer: Depende do tamanho da face, do espaço ao redor dos encaixes e da maneira de montar. Dois pinos separados podem ajudar a orientar uma face, desde que ambos tenham espaço e entrem sem torcer as partes. Teste em uma amostra antes da impressão final.
+  - question: O corte dá certo quando a peça é oca?
+    answer: Pode funcionar se a ferramenta conseguir dividir a malha e houver material suficiente para prender o conector. Em uma parede fina, procure um plano com mais material ou modele uma área de apoio no arquivo original.
+  - question: Devo usar a mesma folga em qualquer impressora?
+    answer: Não. O ajuste muda com o perfil, a direção de impressão, o material e as dimensões do conector. Faça uma amostra reproduzindo o encaixe e a orientação que vai usar nas partes maiores.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Um painel de 28 cm de comprimento pode ser maior que a área útil da impressora mesmo que o restante do modelo seja simples. Antes de reduzir a escala, tente dividir o painel em duas partes. O corte preserva as medidas que precisam continuar iguais e permite orientar cada metade de acordo com o que cabe na mesa. Para alinhar a montagem depois, o PrusaSlicer consegue gerar pinos, encaixes e outras geometrias no próprio plano de corte.
+
+O fluxo abaixo segue a ferramenta **Cut** documentada pela Prusa e usa a edição estável **PrusaSlicer 2.9.7** como referência. Os nomes dos botões podem variar segundo o idioma da interface. O exemplo trata de objetos leves, como um organizador comprido, uma maquete ou uma peça decorativa. Confira a licença do modelo se o arquivo foi baixado de outra pessoa e mantenha o original. [Ferramenta de corte na base de conhecimento da Prusa](https://help.prusa3d.com/article/cut-tool_1779) · [Lançamento 2.9.7](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.7).
+
+## Confira se cortar resolve o problema
+
+Importe o modelo e selecione o perfil da impressora que vai executar a peça. Confira o tamanho do objeto exibido e compare com a área de impressão daquele perfil. Se a peça é estreita e só passa um pouco no comprimento, gire sobre o eixo vertical e veja se entra na diagonal. Inclua o espaço que você costuma deixar para a borda de adesão, objetos vizinhos ou outras restrições exibidas na mesa. Fatiar uma vez no modo original ajuda a ver se a sobra é real ou só está na aparência da vista em perspectiva.
+
+Se pretende instalar o painel num encaixe existente, mantenha a escala planejada. Uma redução de tamanho muda tanto a largura quanto a distância entre os pontos de apoio e pode inviabilizar a montagem mesmo que o modelo todo caiba na mesa. O corte permite preservar essas medidas. Confirme que a emenda não vai passar por uma região que prende parafuso, recebe a ponta de uma dobradiça ou faz contato com alguma peça móvel. A impressão deixa de ser uma unidade monolítica, e a junta precisa ter espaço para ser montada.
+
+Em maquetes, placas e peças decorativas, escolha a posição considerando por onde serão vistas. Uma emenda numa face lisa e iluminada de frente pode aparecer mais que uma no contorno de um detalhe. Em um organizador, o corte pode ficar na divisória, desde que haja plástico suficiente para alojar o encaixe. Uma junta mais fácil de esconder pode produzir metades com alturas diferentes. Decida pelo lugar de impressão e pelo encaixe, depois compare o impacto na aparência.
+
+## Escolha um plano de corte com espaço dos dois lados
+
+A ferramenta mostra um plano que atravessa o modelo. Inspecione a faixa onde a linha encontra cada parede. Uma boa região deixa material ao redor do pino e do furo. Se você vê um ponto estreito, compare com o lado oposto e leve em conta até onde o encaixe penetra. A área que parece livre na superfície pode esconder uma cavidade no interior do modelo. Mude o ângulo da vista antes de confirmar.
+
+O plano de corte também funciona como uma face de referência para juntar as partes. Uma placa cujo recorte passa por um trecho espesso e reto costuma ser fácil de encostar sobre uma bancada plana. Uma forma arredondada pode exigir inverter uma metade ou montar a partir de uma direção específica. Se ficar difícil encaixar usando as duas mãos, tente mover o corte para um lugar que dê apoio a pelo menos uma das peças. Isso importa mais quando a altura ou o comprimento deixa uma das metades difícil de segurar.
+
+Se o plano passa por mais de uma área descontínua, confira cada região. Por exemplo, uma letra vazada ou uma alça pode cruzar o plano em dois pontos sem material ligando os recortes na superfície. A ferramenta permite selecionar no plano quais partes separar e quais manter ligadas quando há interseções diferentes. Para detalhes cortados em várias regiões, faça o corte em uma cópia e revise a lista de objetos resultante. O PDF ou a vista 3D de onde veio o modelo pode ajudar a reconhecer um detalhe pequeno que se soltou sem que você pretendesse. [Opções de seleção de regiões de corte, Prusa](https://help.prusa3d.com/article/cut-tool_1779).
+
+### Trabalhe com um exemplo simples antes da peça final
+
+Uma placa de 280 mm de comprimento, com duas laterais retas, é um bom primeiro exemplo de raciocínio. Se a sua mesa permite acomodar peças de 170 mm com sobra para o contorno de adesão do perfil selecionado, partir a placa em torno de 140 mm pode ser viável. A posição exata pode mudar se houver um furo central ou uma letra sobre a linha. Mover o corte alguns milímetros vale a pena se preservar um detalhe e as duas partes continuarem dentro da área útil.
+
+Se o objeto também for alto, pense como as duas pontas vão tocar a mesa. O limite real depende da orientação de impressão, e não só da dimensão no arquivo original. Uma metade inclinada pode crescer em altura ou no comprimento da diagonal. A outra pode ganhar áreas suspensas quando virada. Monte no fatiador duas orientações plausíveis e compare o resultado antes de decidir qual usar. Reserve alguns minutos para olhar as camadas: isso é mais barato do que descobrir depois que o furo ficou preenchido por suporte difícil de retirar.
+
+## Abra a ferramenta de corte e posicione o plano
+
+1. Salve o projeto em 3MF com o modelo completo. Faça uma cópia com outro nome para testar a junta.
+2. Selecione o objeto. Pressione **C** ou escolha a ferramenta **Cut** na barra lateral do PrusaSlicer.
+3. Escolha **Planar** para começar com uma face reta. Mova ou gire o plano até cruzar o trecho que você selecionou.
+4. Se tiver a coordenada vertical em milímetros, use o campo da ferramenta para a posição no eixo Z. Confira o lado em que estão as duas metades.
+5. Gire a vista e inspecione o plano por trás. Verifique se o corte não atravessa uma borda muito estreita nem divide um detalhe que precisa ficar inteiro.
+
+Em um objeto horizontal, pode ser mais intuitivo girar o plano do que girar a peça inteira. Um plano que está horizontal na vista inicial separa partes de cima e de baixo. Para dividir uma base comprida em esquerda e direita, pode ser necessário colocar o plano vertical. Trabalhe com a vista do topo e uma vista lateral, alternando entre as duas para ver a interseção. O controle do plano permite ajustes de rotação e posicionamento nos eixos. O recurso de redefinir o plano também remove os conectores adicionados, então prefira salvar uma cópia antes de experimentar uma alteração ampla. [Controles do corte plano, Prusa](https://help.prusa3d.com/article/cut-tool_1779).
+
+Um cuidado com a interface: no caso de duas impressões independentes, você quer obter dois objetos que possam ser separados e organizados na mesa. A opção que mantém as partes dentro do mesmo objeto tem outro objetivo no fatiador. Confira a árvore de objetos do projeto logo após executar o corte. Se as metades não puderem ser posicionadas de forma independente, volte um passo e examine a saída escolhida para as partes.
+
+## Escolha o tipo de conector conforme a montagem
+
+| Tipo | O que o PrusaSlicer gera | Quando vale experimentar |
+| --- | --- | --- |
+| Plug | Uma saliência numa metade e a cavidade correspondente na outra | Quando você quer duas peças principais e consegue imprimir a saliência sem atrapalhar a face |
+| Dowel | Uma cavidade em cada metade e um pino separado | Quando imprimir ou substituir os pinos separadamente deixa o trabalho mais fácil |
+| Snap | Um elemento de encaixe que prende ao ser pressionado e seu alojamento | Quando a geometria e o material foram testados para a flexão exigida |
+| Dovetail | Uma junta trapezoidal a partir do modo Dovetail | Quando há espaço para as partes deslizarem na direção de montagem |
+
+A Prusa reúne **Plug**, **Dowel** e **Snap** no menu de conectores do modo planar. O modo **Dovetail** trata a geometria da junta de outro modo. Para um organizador impresso em duas partes, um pino separado permite orientar a impressão do pino e verificar o ajuste sem reimprimir o objeto todo. Um plug integral simplifica a quantidade de itens para montar depois. Escolha pela consequência prática para a impressão, além do tempo que parece economizar no fatiador. [Tipos de conectores da ferramenta de corte da Prusa](https://help.prusa3d.com/article/cut-tool_1779).
+
+Para posicionar, ative a opção de adicionar conectores e use o clique normal no ponto da face em que você quer inserir um. O clique auxiliar permite remover um conector colocado. Confira o tamanho, a profundidade e o lado em que fica cada elemento. A opção de inverter o lado do corte é útil quando a saliência acabou na metade que você quer deitar sobre a região. Gire a vista depois de definir os conectores, especialmente quando a forma é assimétrica. Uma seta de edição pode mostrar a direção de inserção mais claramente de um ângulo diferente.
+
+### Espaço para girar e para apertar
+
+Numa união plana, um pino único pode deixar a peça rodar antes de assentar completamente, conforme a forma e o ajuste. Dois pontos separados ajudam a estabelecer a posição, mas criam outro desafio: a distância entre eles precisa bater nas duas metades. Em um modelo com extrusão consistente, isso pode ser simples. Em uma peça grande que empenou na borda, talvez um furo alinhe enquanto o outro fica deslocado. Antes de insistir na montagem, apoie as faces num plano e veja se a geometria ficou como esperado.
+
+Em um desenho que só pode ser montado numa posição, considere dar aos dois conectores profundidades ou posições diferentes e registrar esse arranjo no projeto. Isso pode ajudar quando as metades se parecem visualmente. Posicione-os longe dos cantos. Se a junta é precisa, o esforço de sacar a peça algumas vezes durante o ajuste pode marcar regiões finas. Evite testar tolerância perto de uma superfície decorativa que não poderá ser reimpressa em separado.
+
+## Configure e valide a folga com uma amostra
+
+A folga depende da máquina, do filamento, da orientação e do próprio formato do pino. Uma medida boa para um encaixe vertical pode precisar de ajuste quando o furo fica na horizontal e recebe suporte. Trabalhe com uma amostra que copie a geometria e a direção de impressão. Ela pode ser um bloco curto de cada lado da junta com uma parte do corte reproduzida. Depois de posicionar os conectores, confira o tamanho resultante no fatiador. Anote as dimensões selecionadas, sem copiar uma folga de outro modelo com configurações diferentes. [Notas da Prusa sobre tolerância dos conectores](https://forum.prusa3d.com/forum/prusaslicer/prusaslicer-2-6-0-alpha4-is-out/).
+
+Imprima primeiro o par menor. Espere a temperatura baixar e retire rebarbas que fazem parte do acabamento normal, sem lixar a união até alterar a amostra comparativa. Tente encaixar na direção prevista e confira três coisas: quanto esforço exige, se as duas faces encostam e se há balanço depois do encaixe. Se o pino começa a entrar e trava mais adiante, confira profundidade, canto do furo e presença de suporte antes de aumentar todo o diâmetro.
+
+Para uma amostra decorativa em PLA, use o mesmo material que pretende usar no objeto final. O PLA Lite preto abaixo é um exemplo de PLA de uso geral. Se você já tem um carretel e um perfil que funcionam bem, a melhor amostra é aquela que repete esses ajustes. Usar um material diferente apenas na primeira tentativa dificulta repetir o resultado. A marca, a cor e o perfil são dados úteis ao registrar qual tolerância foi funcional na sua máquina.
+
+![Bambu Lab PLA Lite preto 1 kg](/images/produtos/bambu-lab-pla-lite-black.webp)
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0FR72395F?tag=nerdcaseiro-20" store="amazon" source="dividir-pecas-conectores-prusaslicer" />
+
+### Como interpretar o primeiro teste
+
+| Resultado | Próxima verificação |
+| --- | --- |
+| O pino mal entra na abertura | Confira a primeira camada, rebarbas e o diâmetro real do par |
+| Entra no começo e para na metade | Procure resíduo de suporte, limite de profundidade ou variação de forma |
+| O primeiro pino entra e o segundo desalinha | Compare a distância entre os centros e verifique o alinhamento das faces |
+| As metades encostam, mas giram ou balançam | Revise o ajuste do par e a posição dos conectores |
+| A junta encaixa bem, mas a emenda fica aparente | Considere posição de corte, alinhamento das faces ou acabamento da peça |
+
+Sempre que der, mude uma variável por vez. Se corrigir profundidade e folga juntos, talvez o conjunto fique melhor, mas você perde a referência para corrigir um segundo encaixe semelhante. Num projeto longo, registre em uma nota o material, a direção e o resultado de cada impressão de teste. Esse registro vale tanto para o que deu certo quanto para uma configuração que parecia justa no fatiador e travou no plástico.
+
+## Revise a orientação e a prévia antes de imprimir
+
+Quando a ferramenta oferecer a opção de colocar a face cortada na mesa, avalie se ela realmente ficou plana. Um plug que sobressai na face pode impedir que o restante encoste ou criar uma altura difícil para a primeira camada. Em outro caso, deitar o lado vazio pode deixar uma cavidade mais limpa. Teste o que aparece na prévia em ambas as orientações e escolha a que deixa o encaixe acessível. Se for imprimir um pino separado, trate-o como outro objeto e confira suas primeiras camadas.
+
+Fatie e inspecione a altura total, o contorno das primeiras camadas e o perímetro ao redor de cada furo. Veja se os caminhos de extrusão mantêm material entre a cavidade e a borda. Verifique como o suporte aparece perto da zona de montagem. Se não houver acesso para tirar o suporte sem marcar o furo, reposicione a parte ou volte ao corte antes de gerar a impressão definitiva. Uma prévia útil deve mostrar cada metade e todas as peças extras que planeja montar.
+
+Na mesa completa, confira a distância entre objetos depois de aplicar o arranjo automático. Um projeto com duas partes de 140 mm pode incluir um pino pequeno no espaço livre, mas cada contorno ainda precisa caber conforme o perfil. Caso não haja lugar para tudo, organize em duas mesas ou imprima separadamente. Use nomes claros, como “lado da janela”, “lado da prateleira” e “pinos”, para evitar exportar uma combinação diferente da que acabou de simular.
+
+### Como comparar duas posições de corte sem imprimir as duas
+
+Em uma placa comprida com inscrições, uma posição pode cruzar um trecho cheio e a outra pode coincidir com o meio de uma palavra. Duplique o projeto com um nome para cada posição e anote três medidas antes de selecionar a versão: a extensão máxima de cada metade na orientação final, a largura útil da face onde os conectores entram e a extensão que a junta precisa percorrer até fechar. Coloque as duas prévias na mesma escala de visualização se for comparar um detalhe pequeno. É comum investigar a segunda posição com o zoom maior e acabar interpretando uma pequena borda como área livre suficiente.
+
+Se a próxima etapa envolve empurrar a peça montada entre duas paredes, simule também a instalação no local. Uma junta deslizante pode exigir espaço além do comprimento final para a parte móvel chegar ao ponto de entrada. Isso a torna adequada quando a montagem ocorre sobre a mesa e só depois vai para o nicho. Se o encaixe precisar ser feito com uma metade já presa em um canto, um pino com inserção no sentido em que a sua mão consegue trabalhar pode simplificar o projeto. O ponto de corte e a direção de montagem formam uma única decisão.
+
+Aplique o mesmo raciocínio quando um pino separado cabe na mesa e o plug original ficaria cercado de suporte. Marque na versão de teste qual furo corresponde a cada lado e salve essa anotação com o arquivo de projeto. Se o primeiro ajuste exigir imprimir um novo pino, o modelo com conector separado pode poupar a reimpressão da metade que já está pronta. Em uma quantidade maior de peças, a economia depende de como você guarda e identifica os conectores para usar depois.
+
+## Monte a seco e guarde o projeto do encaixe
+
+Quando as partes esfriarem, compare as faces e encaixe inicialmente sem cola. Comece com a orientação que pode confirmar visualmente e apoie as peças numa superfície plana. Se precisar pressionar com muita força, pare e encontre o ponto de travamento. Uma batida ou torção pode quebrar um pino e prender o pedaço na cavidade. Descubra se o problema está na profundidade, no alinhamento ou no acabamento antes de escolher o que alterar.
+
+Se quiser uma junta fixa, decida o método segundo o tipo de filamento, o acabamento esperado e o uso da peça. Faça a montagem de teste antes de aplicar adesivo apropriado ao material. Deixe acesso para remover excesso sem encostar na superfície visível. Em uma placa que pode precisar mudar de lugar, um encaixe reversível permite desmontar e reavaliar o ajuste depois. Esse tipo de decisão merece ser tomado antes de escolher um snap ou uma junta que precisa ser deslizada de um lado específico.
+
+Salve o projeto final e a amostra com nomes diferentes. Guarde também o original inteiro. Ao reimprimir uma metade no futuro, confirme se continua usando as mesmas dimensões do conector e o perfil que passou no teste. A passagem mais importante do processo é essa: transforme um recorte que parece bom na tela em uma união que você já conseguiu montar numa amostra, de modo que as duas peças grandes sirvam ao mesmo projeto.
+
+## Perguntas frequentes
+
+### Posso cortar um STL sem editar o projeto no CAD?
+
+Sim. A ferramenta de corte do PrusaSlicer trabalha sobre o modelo importado. Mantenha uma cópia do arquivo original e salve o projeto cortado em 3MF.
+
+### Quantos conectores eu devo usar na emenda?
+
+Depende do tamanho da face, do espaço ao redor dos encaixes e da maneira de montar. Dois pinos separados podem ajudar a orientar uma face, desde que ambos tenham espaço e entrem sem torcer as partes. Teste em uma amostra antes da impressão final.
+
+### O corte dá certo quando a peça é oca?
+
+Pode funcionar se a ferramenta conseguir dividir a malha e houver material suficiente para prender o conector. Em uma parede fina, procure um plano com mais material ou modele uma área de apoio no arquivo original.
+
+### Devo usar a mesma folga em qualquer impressora?
+
+Não. O ajuste muda com o perfil, a direção de impressão, o material e as dimensões do conector. Faça uma amostra reproduzindo o encaixe e a orientação que vai usar nas partes maiores.

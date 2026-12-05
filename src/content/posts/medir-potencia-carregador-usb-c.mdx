@@ -1,0 +1,164 @@
+---
+title: Como medir a potência de um carregador com medidor USB-C
+description: Aprenda a medir a potência de um carregador com um medidor USB-C e a separar as limitações do cabo, do aparelho e da fonte de alimentação.
+pubDate: 2026-12-11T18:00:00-03:00
+category: eletronica-maker
+tags:
+  - USB-C
+  - carregador
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Medidor USB FNIRSI FNB58 com Bluetooth
+    brand: FNIRSI
+    image: /images/produtos/fnirsi-fnb58.webp
+    stores:
+      - store: mercadolivre
+        url: https://meli.la/1ZiYF1J
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0BJ253W31?tag=nerdcaseiro-20
+    pros:
+      - Mostra tensão e corrente durante a conexão
+      - Pode acompanhar a potência e a energia acumulada
+    cons:
+      - As faixas de 28 V, 7 A e 140 W são especificações distintas
+      - Confira a variante e a função de cada conector antes de instalar
+faq:
+  - question: Preciso abrir o carregador para medir os watts?
+    answer: Use um medidor USB em linha na saída do carregador, dentro da faixa do instrumento. Assim você acompanha a potência entregue ao aparelho durante o teste sem abrir a fonte nem tocar em sua entrada elétrica.
+  - question: Por que um carregador de 65 W aparece com 17 W?
+    answer: O visor mostra o consumo naquele momento. Telefone, bateria, temperatura, protocolo, cabo e uso simultâneo de outras portas influenciam. Observe a tensão e a corrente para saber se houve negociação em uma faixa compatível.
+  - question: Como calculo os watts a partir dos números do visor?
+    answer: Multiplique os volts pelos ampères. Uma leitura de 9,1 V e 1,85 A corresponde a aproximadamente 16,8 W naquele instante.
+  - question: A leitura do medidor é igual à potência na bateria?
+    answer: Ela corresponde ao que passa pelo ponto instalado no cabo. Parte da energia alimenta o aparelho e seus circuitos, e há perdas de conversão. Em uma base sem fio há também perdas da transferência.
+  - question: Posso ligar o FNB58 a qualquer porta USB-C de 240 W?
+    answer: O FNB58 tem limite publicado de monitoramento de 28 V e 140 W. Para operações numa faixa maior, escolha instrumentos, métodos e cabos declarados para o perfil em questão.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Para medir a potência de saída de um carregador, instale um **medidor USB-C em linha** entre a fonte e o aparelho compatível que precisa de recarga. O visor mostra a tensão em volts e a corrente em ampères. Multiplique as duas leituras para obter os watts naquele instante, ou consulte o campo de potência quando o instrumento já faz a conta. Por exemplo, **9,1 V × 1,85 A = 16,8 W**, aproximadamente. Deixe o telefone carregar por alguns minutos para observar como esses valores se comportam.
+
+O teste doméstico mostra a potência que o aparelho recebe **naquela montagem**. Uma fonte de 65 W pode passar bastante tempo entregando 17 W ao celular porque a carga pede menos. Em outro momento, o mesmo carregador pode dar uma potência diferente para um notebook ou para o mesmo celular com a bateria fria e mais baixa. Prepare o teste para responder a uma pergunta específica. Você pode investigar por que um cabo carrega devagar, qual porta mantém o notebook alimentado ou como uma fonte divide a saída com dois aparelhos.
+
+## Defina qual dos três valores você quer entender
+
+O primeiro valor é a **potência anunciada na fonte**. Em um adaptador com várias portas, a potência maior pode corresponder ao total ou a uma porta solitária. A tabela de distribuição do manual informa o que muda ao usar duas ou três. A etiqueta pode mostrar valores como 5 V com 3 A ou 20 V com 3,25 A, que são combinações máximas de tensão e corrente no perfil indicado. Em uma comparação, anote também qual porta recebeu o cabo. Posições que parecem iguais de fora podem ter capacidades diferentes.
+
+O segundo é a **potência instantânea na linha USB**, lida no visor. Ela depende da tensão e da corrente naquele momento. Na recarga, o aparelho varia o consumo de acordo com a bateria, o estado térmico e a tarefa que está rodando. Se o visor muda rapidamente entre 14 W e 18 W, anote o intervalo durante aquele trecho. Um registro que só guarda o maior número deixa de fora o que aconteceu durante a maior parte da sessão.
+
+O terceiro é a **energia acumulada** ao longo do tempo, expressa em watt-hora. Alguns medidores mostram esse total junto com o tempo transcorrido. Por exemplo, uma sessão de 15 minutos com potência média de 12 W corresponde a cerca de 3 Wh naquele ponto do cabo. Você precisa zerar a sessão antes de medir e conferir se o aparelho continuou registrando após mudanças na conexão. Se quer comparar qual conjunto entrega mais no tempo entre duas tarefas, energia e duração são mais úteis que um único valor de pico.
+
+Há também a potência puxada da tomada. Ela requer um instrumento apropriado para aquele lado e inclui perdas da própria fonte. Neste teste, montamos o instrumento no lado USB e mantemos carregador e equipamento fechados. Mesmo quando a fonte tem eficiência alta, o valor da entrada de rede e a saída USB descrevem pontos distintos. Um número de watts fica interpretável quando você diz de qual lado veio e qual carga estava ligada.
+
+## Separe medidor, cabo e carga
+
+Escolha um medidor que aceite o tipo de ligação e a faixa de operação prevista. Um aparelho capaz de medir 20 V pode ser inadequado para perfis mais altos. O USB Power Delivery pode chegar a valores acima do limite de muitos medidores de bancada, conforme os perfis suportados por fonte, cabo e carga. Antes de usar com notebooks e estações de potência alta, leia a ficha de cada item e obtenha um instrumento declarado para aquele conjunto. [Especificação geral de carregamento USB Power Delivery, USB-IF](https://usb.org/usb-charger-pd).
+
+Veja as portas do medidor. Modelos com vários formatos podem ter entrada, saída, alimentação auxiliar ou interface de comunicação. O manual identifica o caminho de medição para USB-C. Confira também se ele deixa passar a negociação que pretende observar. Uma função de disparo de protocolo é usada em outra modalidade de teste em bancada. Neste procedimento, deixe o aparelho negociar com a fonte e use o modo de monitoramento indicado pelo fabricante. As funções de disparo não fazem parte da montagem com o seu telefone ou notebook.
+
+O cabo precisa suportar o perfil em que o carregador e o aparelho podem operar. Um cabo USB-C com a forma certa pode ter outra capacidade de carga ou informação de identificação. Use um cabo conhecido, preferencialmente o fornecido para o aparelho, como primeira referência. Em uma comparação de dois cabos, troque somente o cabo. Se o plugue fica folgado ou o conector está danificado, retire do teste. Interrupções provocadas por encaixe ruim podem parecer falha do protocolo.
+
+Por último, escolha um telefone, tablet ou notebook que você consiga pôr para carregar nas mesmas condições em mais de uma sessão. Um celular quase cheio é uma carga variável e muitas vezes baixa no teste inicial. É útil começar em uma faixa em que o próprio aparelho costuma pedir potência, sem forçar descarga profunda ou desativar proteções. Se usa carga otimizada, veja se há aviso de carregamento pausado. O resultado deve explicar o comportamento normal daquele aparelho, inclusive seus limites.
+
+### FNIRSI FNB58 como referência de medidor com tela
+
+O **FNIRSI FNB58** tem tela para leituras de tensão, corrente, potência e outros indicadores. A fabricante declara monitoramento de **4 a 28 V**, **0 a 7 A** e **até 140 W**. Observe os três limites em conjunto. O limite de corrente e o limite de tensão são faixas do instrumento e não precisam ocorrer juntos. O medidor aparece em versões com e sem Bluetooth, então confirme a variante ao comprar. Para acompanhar um teste na bancada, a tela já permite registrar as leituras sem depender do recurso sem fio. [Ficha técnica do FNB58, FNIRSI](https://www.fnirsi.com/collections/usb-tester/products/fnb58).
+
+![Medidor USB FNIRSI FNB58 com Bluetooth](/images/produtos/fnirsi-fnb58.webp)
+
+<AffiliateButton href="https://meli.la/1ZiYF1J" store="mercadolivre" source="medir-potencia-carregador-usb-c" />
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0BJ253W31?tag=nerdcaseiro-20" store="amazon" source="medir-potencia-carregador-usb-c" />
+
+Antes do primeiro uso, identifique no manual as posições dos conectores e a indicação do modo de monitoramento. Se o corpo do aparelho fica pendurado numa tomada vertical, organize o cabo para que não use a porta do carregador como apoio. Use uma bancada firme e seca. Leve em conta o espaço ao lado da porta USB-C em fontes compactas. Um medidor espesso pode bloquear uma segunda conexão ou forçar o encaixe. Se houver necessidade de um arranjo diferente, use só a configuração indicada para o instrumento e adequada à faixa de trabalho.
+
+## Monte o teste e registre o comportamento
+
+### Comece com um aparelho e uma porta
+
+Defina a porta que quer testar e deixe outras tomadas USB da fonte livres. Com a montagem desenergizada do lado da parede quando o manual orientar, conecte o medidor no caminho de saída USB, insira o cabo na saída correspondente e conecte ao aparelho dentro da faixa prevista. Apoie os conectores para que fiquem retos. A entrada pode aparecer primeiro com a tensão mais baixa e mudar quando fonte e aparelho acertam o perfil. Acompanhe o visor sem mexer nas conexões. Anote em que momento aparece a indicação de carga no aparelho.
+
+A descrição do carregador e do aparelho vale mais que a expectativa formada pelo formato da porta. Um telefone que aceita 9 V pode negociar esse valor. Outro pode operar com tensão próxima de 5 V usando uma família de carregamento distinta. Se a corrente permanece baixa, veja se o telefone estava perto do limite de bateria, se se aqueceu ou se o modo de carregamento rápido estava disponível com aquele adaptador. Para escolher um cabo, faça uma sessão de referência com o que costuma funcionar bem.
+
+### Espere a leitura estabilizar e olhe mais de um ponto
+
+Para um primeiro registro, anote a tensão e a corrente quando a indicação de carga surgir. Volte ao medidor em um e três minutos e registre o valor nesses pontos. Se muda muito, procure uma faixa comum ao longo daquele minuto. Quando houver acompanhamento de energia acumulada, anote também o total e o tempo. Use um cronômetro separado se a reinicialização do medidor durante uma troca de perfil apagar a marca inicial. É importante saber se está comparando uma sessão contínua ou dois trechos de durações diferentes.
+
+Faça o cálculo na unidade certa. Uma medição de 5,10 V e 1,20 A corresponde a 6,12 W. Se a corrente aparece como 1.200 mA, divida por mil para trabalhar em ampères. Em uma leitura de 19,8 V e 2,7 A, o produto dá 53,46 W. Para uma comparação doméstica, arredonde de forma coerente com a estabilidade e precisão da leitura. Se o visor alterna décimos de ampère conforme a carga, casas decimais extras podem dar uma aparência de precisão que o teste não sustenta.
+
+### Guarde as condições do teste junto com a leitura
+
+Use um registro como o da tabela abaixo e preencha os campos com suas leituras. Um registro completo evita comparar o cabo novo com o antigo em dois estados diferentes da bateria e atribuir a diferença inteira ao cabo.
+
+| Dado | Sessão de referência | Sessão a comparar |
+| --- | --- | --- |
+| Aparelho e início de bateria | Mesmo modelo e porcentagem anotada | Modelo e porcentagem anotados |
+| Porta e cabo | Porta USB-C identificada e cabo de referência | Só a variável em teste muda |
+| Após um minuto | Tensão, corrente e faixa de potência | Tensão, corrente e faixa de potência |
+| Carga paralela | Nenhum segundo aparelho, se essa for a referência | Identifique o segundo aparelho, se for o teste |
+| Tempo e energia | Registre minutos e Wh quando disponíveis | Compare o mesmo intervalo |
+
+Se você vai comparar dois adaptadores, faça o teste com o mesmo aparelho e o mesmo cabo, em uma porcentagem inicial próxima e sob temperatura semelhante. Ajuste a forma como usa a tela durante a leitura. Tocar no telefone para ler a bateria pode acender a tela e mudar o consumo. Um notebook em videoconferência pode consumir bastante com a CPU, webcam e brilho alto. Se pretende descobrir o comportamento ao carregar em repouso, espere a atividade de fundo se acomodar. Se pretende descobrir se ele se mantém durante trabalho pesado, faça uma medição dedicada a esse cenário.
+
+## Interprete os casos mais comuns
+
+### A leitura fica em cerca de 5 V
+
+Esse número pode ser o perfil normal da montagem. Comece confirmando na ficha qual a tensão que o aparelho pode usar com aquele tipo de fonte. Se um conjunto conhecido funciona em outro valor, compare primeiro com o cabo recomendado e com a porta compatível. Conectores com o mesmo formato podem encaminhar protocolos diferentes. O medidor, quando instalado, também passa a fazer parte da conexão. Se o aparelho mostra recarga rápida com ligação direta e perde a indicação só com o instrumento inserido, consulte o manual quanto à transmissão de protocolo. Faça a comparação sem supor que todos os medidores transparentam todos os modos da mesma forma.
+
+### A potência começa alta e diminui
+
+Compare a porcentagem inicial com a final e veja se há aviso de temperatura. O aparelho pode reduzir a corrente ao aproximar a bateria do nível-alvo. O mesmo vale quando ele já estava quente antes de conectar. Se o valor passa de 25 para 12 W após um tempo, esses números podem descrever duas fases normais da mesma recarga. Registre a evolução. Para avaliar a energia em um intervalo útil, compare o total no tempo que de fato deixa o aparelho ligado. Em iPhones, a Apple identifica temperatura e o tipo de carregador entre os fatores que influenciam a velocidade. [Fatores que afetam a velocidade no iPhone, Apple](https://support.apple.com/pt-br/120619).
+
+### A potência cai ao ligar um segundo cabo na fonte
+
+Pode haver nova distribuição entre as portas. Consulte a tabela do carregador e compare a porta usada nas duas sessões. Em uma fonte que oferece até 65 W em uma porta e divide potência quando duas ficam ativas, o notebook pode receber um valor menor após ligar o telefone no segundo conector. Alguns modelos reabrem a negociação e interrompem a carga por um instante. Registre esse momento junto com a potência depois que estabiliza. Essa informação ajuda a decidir se vale usar duas fontes separadas em um ponto de trabalho que precisa evitar interrupções.
+
+### O valor parece instável ao mexer no cabo
+
+Interrompa o teste e examine os conectores. Veja se o medidor ficou sustentado pela porta, se o cabo faz uma curva imediata ou se há encaixe incompleto. Use uma configuração que mantenha os conectores alinhados. Se achar rachadura, escurecimento, aquecimento anormal ou um cheiro fora do esperado, deixe a peça fora de uso e consulte a assistência correspondente. Um teste doméstico por USB é útil quando a montagem está em boas condições. A leitura do visor não diagnostica sozinha contato interno ou dano no aparelho.
+
+## Separe resultados de cabos, portas e fontes no mesmo dia
+
+Se tem três cabos na gaveta, identifique cada um antes de montar. Comece com a fonte, a porta e o cabo de referência, e registre por um intervalo curto. Troque pelo segundo cabo sem mudar o restante. Quando a diferença é grande, volte ao primeiro para observar se a potência retorna à faixa que já anotou. Se os dois resultados com o primeiro cabo diferem bastante, algum fator da sessão mudou. Confira a progressão de bateria e se o telefone está mais quente. Retome em condições próximas mais tarde, sem descarregar de propósito até o limite. Essa repetição simples ajuda a encontrar um cabo que negocia em outro perfil usando os aparelhos que você já conhece.
+
+Ao testar as duas saídas identificadas como USB-C1 e USB-C2, confira se o manual diferencia as portas. Monte o teste de uma por vez antes de ligar uma segunda carga. Algumas fontes dão prioridade a uma saída quando duas estão em uso. Se a conexão do segundo aparelho muda a leitura, registre qual saída recebeu cada cabo, e o que aconteceu logo depois e quando estabilizou. Faça isso na combinação que mais usará. A tabela de potência de uma fonte de mesa pode ter seis ou sete arranjos, enquanto o que você quer decidir talvez seja só se compensa deixar os fones na outra porta durante o trabalho.
+
+Uma leitura de energia acumulada precisa ser reiniciada no início da comparação. Alguns medidores continuam somando após uma troca de aparelho, outros registram novamente depois de perder alimentação. Faça uma anotação do valor inicial ou zere o contador conforme o manual. Se o contador começou em 2,1 Wh e terminou em 4,3 Wh, o trecho corresponde a 2,2 Wh quando a sessão permaneceu contínua. Compare com outra de mesmo tempo. Se a fonte renegociou e o medidor desligou, registre a interrupção e repita em uma sessão que você consiga acompanhar. A unidade Wh descreve energia. O campo Ah contabiliza carga elétrica e pode ser pouco informativo para comparar duas sessões com tensões diferentes.
+
+Se emprestar seu carregador e precisar repassar o resultado, anote o modelo do aparelho, a porcentagem de partida, a saída usada, o cabo e a faixa lida. Uma anotação desse tipo continua compreensível em outro dia e ajuda quem tem equipamento diferente a identificar o que precisaria repetir.
+
+## Use o resultado para uma decisão específica
+
+Se quer saber se o carregador que já possui vale a pena para um novo aparelho, procure nas fichas um perfil comum. Faça o teste na condição em que pretende usar e compare o ganho de bateria no intervalo necessário. Um carregador pode manter um notebook em tarefa leve mesmo oferecendo menos watts que o adaptador original. Para uso prolongado, veja se a bateria continua carregando, se permanece no mesmo nível ou se diminui. O resultado que interessa depende de como a carga se comporta durante o trabalho.
+
+Se quer escolher um cabo, mantenha o mesmo carregador e o mesmo aparelho. Observe se ambos negociam a mesma tensão e se mantêm potência aproximada nas condições comparadas. Combine isso com tamanho, flexibilidade e marcação de capacidade. Um cabo mais longo pode ser mais conveniente apesar de uma diferença que só apareceu uma vez na leitura. Se a diferença é consistente, procure a ficha dos dois e teste em outra sessão para verificar se a porcentagem inicial ou a temperatura explicavam parte do resultado.
+
+Se pretende medir uma base de carga sem fio, instale o medidor compatível no cabo que alimenta a base. Separe uma tentativa com o telefone e outra com o estojo, se ambos estiverem previstos. A leitura da fonte inclui os circuitos e perdas da base e, quando aplicável, a soma de dois pontos de carregamento. Use o resultado para ver se a segunda carga alterou o conjunto. Para conhecer quanto a bateria do telefone recuperou, acompanhe também o indicador do aparelho no mesmo intervalo. Isso vincula a leitura elétrica ao resultado que você sente na rotina.
+
+Para escolher um medidor, comece pelo perfil mais alto que vai acompanhar, em vez de olhar só a quantidade de números no visor. Confira limites, passagem do protocolo, posição dos conectores e leitura de energia no período de interesse. Um FNB58 pode servir como referência de bancada na faixa publicada pelo fabricante. Operações acima dela exigem instrumental compatível. No uso cotidiano, trabalhar com uma montagem conhecida e anotar as condições de teste esclarece mais do que procurar o maior número uma única vez.
+
+## Perguntas frequentes
+
+### Preciso abrir o carregador para medir os watts?
+
+Use um medidor USB em linha na saída do carregador, dentro da faixa do instrumento. Assim você acompanha a potência entregue ao aparelho durante o teste sem abrir a fonte nem tocar em sua entrada elétrica.
+
+### Por que um carregador de 65 W aparece com 17 W?
+
+O visor mostra o consumo naquele momento. Telefone, bateria, temperatura, protocolo, cabo e uso simultâneo de outras portas influenciam. Observe a tensão e a corrente para saber se houve negociação em uma faixa compatível.
+
+### Como calculo os watts a partir dos números do visor?
+
+Multiplique os volts pelos ampères. Uma leitura de 9,1 V e 1,85 A corresponde a aproximadamente 16,8 W naquele instante.
+
+### A leitura do medidor é igual à potência na bateria?
+
+Ela corresponde ao que passa pelo ponto instalado no cabo. Parte da energia alimenta o aparelho e seus circuitos, e há perdas de conversão. Em uma base sem fio há também perdas da transferência.
+
+### Posso ligar o FNB58 a qualquer porta USB-C de 240 W?
+
+O FNB58 tem limite publicado de monitoramento de 28 V e 140 W. Para operações numa faixa maior, escolha instrumentos, métodos e cabos declarados para o perfil em questão.

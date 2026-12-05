@@ -1,0 +1,191 @@
+---
+title: Como medir a luz de um cômodo com ESPHome e BH1750
+description: Use um sensor BH1750 no ESPHome para acompanhar a luz de um cômodo. Veja como escolher o local de instalação e interpretar as leituras.
+pubDate: 2026-12-10T18:00:00-03:00
+category: eletronica-maker
+tags:
+  - ESPHome
+  - BH1750
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Módulo de luminosidade BH1750 GY-302
+    brand: GY-302
+    image: /images/produtos/bh1750-gy302.webp
+    stores:
+      - store: mercadolivre
+        url: https://meli.la/2YLVbtL
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0F211MT61?tag=nerdcaseiro-20
+    pros:
+      - Retorna iluminância em lux por I²C
+      - O módulo pode ser montado à distância de poucos centímetros da placa
+    cons:
+      - Confirme tensão e pinagem na unidade recebida
+      - O valor depende da orientação e da posição no cômodo
+  - name: ESP32 DevKit V1 com ESP-WROOM-32 e cabo
+    brand: Genérica
+    image: /images/produtos/esp32-devkit-v1-cabo.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0CDJ9DLW5?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/295zyNu
+    pros:
+      - Pode rodar o ESPHome e publicar dados no Home Assistant
+      - A placa já comercializada com cabo facilita a primeira instalação
+    cons:
+      - Confirme se seu cabo também transmite dados
+      - DevKit V1 e variantes ESP32-C3 ou S3 exigem conferir as portas
+faq:
+  - question: O BH1750 mede qual grandeza?
+    answer: Ele mede iluminância no ponto e na direção em que o sensor está montado e o componente ESPHome informa o resultado em lux. Uma única leitura não descreve todo o cômodo nem a potência elétrica consumida pela lâmpada.
+  - question: O sensor apareceu como 0x5C. Posso usar assim?
+    answer: Sim. Com a pinagem confirmada e o endereço visto nos logs, informe 0x5C na configuração do BH1750. A alternativa depende do pino de endereço do módulo.
+  - question: Quais pinos usar no ESP32?
+    answer: No exemplo com o ESP32 clássico, usamos GPIO21 para SDA e GPIO22 para SCL. Confira a pinagem da sua placa. No ESPHome, os pinos devem coincidir com a ligação física.
+  - question: Um valor zero sempre indica defeito?
+    answer: Iluminação muito baixa pode resultar em leitura próxima de zero. Teste com uma lâmpada e depois com o sensor coberto por alguns segundos. Se fica fixo ou a entidade está indisponível, verifique barramento, endereço e logs.
+  - question: Qual valor usar para acender a luz automaticamente?
+    answer: Anote o valor no ponto instalado quando a luz já precisa ser acesa e quando ainda pode ficar apagada. Depois escolha limites distintos para ligar e desligar, com tempo de permanência, e veja se a luminária muda a leitura do próprio sensor.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Você pode medir a **luz de um cômodo em lux** ligando um módulo **BH1750** a um **ESP32 com ESPHome**. O módulo lê a iluminância no ponto em que está voltado e entrega a informação pelo barramento I²C. No Home Assistant, a entidade passa a mostrar como a luz muda quando a janela recebe luz do dia, quando a luminária acende ou quando a cortina fecha. Com o sensor instalado na posição certa, você também pode usar a medida para decidir se uma automação precisa agir.
+
+O projeto tem duas verificações distintas. Primeiro, o ESP32 encontra o BH1750 e publica uma leitura que muda em condições que você controla. Depois, você decide onde o número é representativo. Os dois testes têm resultados diferentes. Um sensor que responde bem dentro da caixa ainda pode enxergar sobretudo a abertura do móvel ou o reflexo de uma luminária que você queria avaliar.
+
+## O que o sensor mede na sua casa
+
+Um número em lux descreve a quantidade de luz que chega a uma região, segundo a resposta do sensor. Mude de lugar mantendo a luminária acesa e o valor pode mudar muito. Coloque a placa de frente para a lâmpada e ela tende a receber mais luz do que deitada num canto atrás do monitor. A temperatura de cor ou o consumo da luminária são perguntas diferentes. Para acompanhar uma rotina no Home Assistant, combine o valor com um ponto físico de leitura e uma direção.
+
+Escolha qual decisão quer tomar com esse sensor. Se a pergunta é “a luz natural ainda atende esta mesa?”, uma posição próxima à área em que você lê ou trabalha costuma ajudar. Se é “o hall já escureceu o suficiente para acender a luz da passagem?”, pense de onde vem a iluminação de outro cômodo. Alguém que abre a porta rapidamente pode clarear o sensor por poucos segundos. Para decidir sem oscilar, essa passagem deve produzir um comportamento diferente de uma mudança de luz que dura cinco minutos.
+
+Antes da instalação definitiva, escolha dois pontos e faça leituras lado a lado, mudando a posição manualmente. Mantenha a janela, o estado das lâmpadas e o ângulo tão parecidos quanto possível. Um sensor pode ficar discreto perto do roteador e ainda falhar em representar a mesa que está embaixo de uma estante. Reserve a posição com o acesso que você precisa para limpar e ajustar o sensor quando o ambiente mudar.
+
+## Separe um ESP32, a placa do sensor e os cabos da montagem
+
+O **GY-302** oferecido no Mercado Livre é um módulo baseado no BH1750. A ligação típica requer alimentação, terra, SDA e SCL. Alguns módulos trazem um pino de endereço, com nomes como ADD ou ADDR. Veja as inscrições na unidade real e confirme na ficha da placa se pode alimentar por 3,3 V e quais são as condições do barramento. O sensor como componente e a plaquinha em que ele vem montado podem ter especificações de alimentação distintas. Adote a ligação indicada para seu módulo.
+
+![Módulo de luminosidade BH1750 GY-302](/images/produtos/bh1750-gy302.webp)
+
+<AffiliateButton href="https://meli.la/2YLVbtL" store="mercadolivre" source="esphome-bh1750-medir-luz-comodo" />
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0F211MT61?tag=nerdcaseiro-20" store="amazon" source="esphome-bh1750-medir-luz-comodo" />
+
+O exemplo é para **ESP32 clássico**, com GPIO21 para SDA e GPIO22 para SCL. Referências da Espressif mostram esses pinos nas placas DevKitC do ESP32 original. Placas com ESP32-C3, S2 ou S3 podem ter outra pinagem. Mesmo entre placas do ESP32 clássico, confira número e posição pela inscrição que veio na sua unidade. O fato de o pino ser o terceiro visível a partir de um canto não é uma regra. [Pinagem do ESP32-DevKitC V4](https://docs.espressif.com/projects/esp-idf/en/release-v4.4/esp32/hw-reference/esp32/get-started-devkitc.html).
+
+![ESP32 DevKit V1 com ESP-WROOM-32 e cabo](/images/produtos/esp32-devkit-v1-cabo.webp)
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0CDJ9DLW5?tag=nerdcaseiro-20" store="amazon" source="esphome-bh1750-medir-luz-comodo" />
+
+<AffiliateButton href="https://meli.la/295zyNu" store="mercadolivre" source="esphome-bh1750-medir-luz-comodo" />
+
+Separe quatro jumpers curtos compatíveis com o formato dos conectores. Use cabo USB com dados para instalar o firmware. Se o computador carrega a placa mas nenhuma porta aparece, um cabo de carga sem fios de dados é uma das primeiras causas a conferir. Na bancada, trabalhe com o ESP32 sem energia até terminar a ligação. Se o sensor vem com pinos soltos para soldar, a montagem com jumpers depende deles ficarem apoiados e soldados conforme as instruções do módulo. Um fio apenas encostado pode funcionar por um instante e cair quando você leva o projeto ao cômodo.
+
+| Pino no módulo | Pino no exemplo | O que conferir |
+| --- | --- | --- |
+| VCC | 3V3 | Use a tensão indicada para o módulo e a lógica do barramento |
+| GND | GND | As duas placas têm referência de terra em comum |
+| SDA | GPIO21 | A inscrição de dados corresponde ao pino configurado |
+| SCL | GPIO22 | A inscrição de clock corresponde ao pino configurado |
+| ADD ou ADDR | Conforme o módulo | O endereço lido no scanner orienta o próximo passo |
+
+A documentação do ESPHome usa **0x23** como endereço padrão para o BH1750 com o pino de endereço no estado baixo e **0x5C** quando está alto. Muitos módulos já trazem configuração de fábrica e você não precisa ligar o pino de endereço a outro lugar. Se o módulo exige tratamento específico desse pino, siga sua ficha. Evite deixar um pino que precisa de definição elétrica em um estado não previsto. [Componente BH1750 do ESPHome](https://esphome.io/components/sensor/bh1750/).
+
+## Inclua o I²C e depois a leitura do sensor
+
+Se o ESP32 ainda não está configurado, crie um dispositivo no ESPHome Device Builder com a placa correta e mantenha as seções de Wi-Fi, logger e API que ele gerar. Guarde credenciais e chave de criptografia no procedimento previsto pelo seu ambiente. Se já tem um nó dedicado a automação no cômodo, aproveite o arquivo existente somente se estiver de acordo com a fiação e a configuração atuais. Caso exista um barramento I²C, acrescente o sensor no bloco do barramento que realmente vai usar. Um segundo bloco com o mesmo nome de chave no arquivo pode causar erro.
+
+No exemplo abaixo, os pinos indicados correspondem à ligação física da tabela. A varredura habilitada registra os endereços que respondem logo na inicialização. Você pode acrescentar primeiro apenas a configuração de I²C e olhar o log, antes de inserir o componente de leitura, se quiser esclarecer o endereço do sensor.
+
+```yaml
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+sensor:
+  - platform: bh1750
+    name: "Luz da bancada"
+    address: 0x23
+    update_interval: 10s
+```
+
+O próximo passo é validar o arquivo e observar como a leitura se comporta no lugar em que começou. Se já existe uma chave `sensor:`, use a mesma lista e acrescente a entrada do BH1750 com a mesma indentação das outras. Em instalações com mais de um barramento, configure o identificador certo conforme a documentação do ESPHome. Se o scanner encontrou 0x5C, altere o campo de endereço para esse valor e valide novamente. [Configuração do barramento I²C no ESPHome](https://esphome.io/components/i2c/).
+
+Na primeira instalação, mantenha o ESP32 ligado ao computador por USB com dados e siga o fluxo de instalação oferecido pelo seu ambiente. A instalação por navegador e a conexão serial dependem do computador e da forma como o Device Builder está instalado. Antes de usar atualização pela rede em outro cômodo, confirme que o equipamento aparece em Wi-Fi, lê a configuração e pode ser atualizado pelo método escolhido. É mais fácil resolver a primeira mensagem de falha com ele em cima da mesa de trabalho.
+
+No log de inicialização, veja se aparece pelo menos o endereço escolhido e se o componente começa a informar valores de lux. Você deve conseguir aproximar uma fonte de luz e ver o número subir ou cobrir temporariamente o sensor e ver cair. Espere passar mais de um intervalo de atualização em cada condição. Evite mover fios enquanto a placa está energizada. Se alguma ligação oscila com cheiro, calor ou contato ruim, desligue e inspecione o conjunto antes de repetir.
+
+## Confirme no Home Assistant e nomeie pelo lugar medido
+
+Com API habilitada e o ESPHome na rede acessível, o Home Assistant pode descobrir o dispositivo. Abra **Configurações → Dispositivos e serviços** e adicione pela integração ESPHome se for necessário. O formulário pode pedir o endereço do nó e a chave da API caso ela esteja configurada. O endereço pode ser conferido no roteador ou no log se a descoberta local não estiver disponível. Preserve o estado de segurança da rede e use o nó no segmento previsto para ele. [Integração ESPHome no Home Assistant](https://www.home-assistant.io/integrations/esphome/).
+
+Confira a entidade que representa o ponto medido e use um nome que faça sentido depois. “Luz da bancada” descreve uma posição. “Sensor 1” só descreve a ordem de instalação. Em uma casa com dois sensores no mesmo cômodo, nomeie pela responsabilidade: “Luz perto da janela” e “Luz na mesa”, por exemplo. Se alterar o identificador depois de criar uma automação, confira se a automação ainda aponta para a entidade correta.
+
+O histórico ajuda a ver mudanças que o valor atual esconde. Em um dia típico, anote a hora de abrir a cortina, o momento em que a lâmpada acende e a hora em que você costuma perceber que o espaço escureceu. Mantenha o sensor no mesmo ângulo enquanto compara. Se o histórico mostra uma mudança grande perto de um horário conhecido, procure primeiro uma causa física, como o brilho do sol direto ou a abertura da porta, antes de mudar a configuração.
+
+## Monte o sensor onde a leitura é representativa
+
+Marque três condições de referência no cômodo: luz natural útil, luz artificial ligada e condição em que você tende a achar a área escura. A primeira medida deve ser feita com a luz artificial apagada e o ambiente em configuração normal de uso. A segunda é para perceber quanto a lâmpada altera o sensor. A terceira define a faixa em que as pessoas normalmente procuram o interruptor. Anote o horário e a posição da janela ou cortina, que ajudam a comparar de novo numa outra semana.
+
+Não é preciso que o sensor fique escondido na caixa definitiva para testar. Confirme se cabe uma abertura que deixa a área sensível voltada para a direção prevista. Um invólucro opaco e uma janela pequena modificam a quantidade de luz que chega. Caso use uma tampa transparente, compare com e sem tampa nas três condições de referência. Vidro, ângulo e cavidade podem alterar a leitura. Uma vez instalada a tampa, refaça os limites de automação com o sensor já no lugar.
+
+Numa sala com sol lateral de fim de tarde, mudar vinte centímetros para a esquerda pode fazer a luz atingir diretamente o ponto de medição. Se o objetivo é representar o sofá, acompanhe como fica quando alguém se senta e faz sombra. No escritório, o monitor pode virar a fonte dominante a poucos centímetros. Se o objetivo é acompanhar luz do dia, dê prioridade ao lugar que aponta para a faixa de luz natural ao longo do período em que você trabalha, preservando uma posição que não precise mudar toda vez que mexe na mesa.
+
+Se você quer comparar cômodos diferentes, use posições com um sentido comparável. Medir um sensor virado para o teto e outro com a janela diretamente de frente pode produzir números difíceis de interpretar. Para comparar a mesma sala de manhã e de tarde, mantenha a orientação e experimente o teste duas vezes, com céu nublado e céu aberto. Tome o registro repetido como referência do seu ambiente. Um valor solto de uma casa na internet pode representar outra abertura, outra altura e outra direção.
+
+## Comece pela observação antes de automatizar as luzes
+
+Um intervalo de dez segundos ajuda na instalação, porque o valor muda rápido o bastante para conferir com a mão e a luminária. Depois, observe se precisa de toda essa frequência. Para uma rotina que reage quando o hall fica escuro por vários minutos, amostrar a cada trinta ou sessenta segundos pode ser suficiente. Mude uma variável por vez para conseguir associar a diferença ao intervalo, à cobertura ou ao posicionamento do sensor.
+
+Pense no teste com alguém abrindo a porta. Se o valor sobe durante alguns segundos e depois retorna, um gatilho que reage imediatamente perde previsibilidade. Escolher um período de permanência e limiares diferentes para ligar e desligar ajuda a representar o que se passou no ambiente ao longo de vários ciclos. Defina os limites usando as leituras anotadas. Um limite funciona bem quando você sabe em que situação quer que seja atravessado.
+
+A lâmpada controlada pelo sensor pode ser parte do problema. Imagine que o sensor lê 35 lx, a luz acende e a leitura vai para 180 lx. Se a regra de desligar considera simplesmente qualquer valor acima de 100 lx, ela pode desligar logo depois de ligar. Nesse caso, redirecione o sensor para captar mais luz natural, condicione a regra de desligamento a outro sinal ou examine o estado da própria luz. Teste essas opções com uma notificação simples antes de deixar a automação mudar o ambiente.
+
+Se várias pessoas operam o interruptor, faça um ensaio em horário de uso. Alguém pode ligar a luz manualmente quando o sensor ainda acha a sala aceitável, por exemplo para ler letra pequena. Nesse caso é bom decidir como a automação vai se comportar. Comece com uma rotina simples que preserva o controle manual e observe o histórico antes de acrescentar ações encadeadas. A leitura do sensor é mais útil quando você consegue descobrir por que a rotina agiu em cada momento.
+
+## Quando o número não aparece ou parece errado
+
+**O ESPHome busca e não encontra endereço.** Desligue o ESP32. Confira se GND e VCC estão onde deveriam, se os fios de dados não foram trocados e se os terminais entram até o fim. No arquivo, compare os números de GPIO com o ponto físico. Se o ESP32 já usa os pinos em outro componente, identifique qual dispositivo foi configurado e esclareça se pode dividir o barramento, com endereços diferentes e instalação compatível.
+
+**O scanner encontra um endereço, mas o sensor informa falha.** Confira se o nome da plataforma é o previsto para o hardware. No mesmo barramento podem existir outros componentes, então um endereço encontrado por si só só mostra que algum aparelho respondeu. Retire, com tudo desligado, o outro módulo que é fácil de isolar e repita a inicialização. Essa comparação ajuda a descobrir qual endereço corresponde ao BH1750. Revise se o valor no arquivo usa a notação indicada e se a compilação nova foi de fato instalada.
+
+**A leitura varia no local e no Home Assistant aparece indisponível.** Se o log serial mostra valores, olhe a conexão Wi-Fi e o vínculo da API. Veja se houve mudança de endereço e se o nome do dispositivo corresponde ao arquivo que você acabou de instalar. Use o mesmo estado da rede que funcionou na primeira conexão, sem mudar várias configurações de uma vez. Se o ESPHome fica acessível no escritório mas para ao passar a uma caixa metálica, experimente outra posição física do ESP32 mantendo a direção do sensor.
+
+**O número parece baixo ou alto nos dois lugares.** Refaça a oposição entre clara e escura e olhe se adesivos, janela do invólucro e paredes próximas alteram a luz. Verifique se a unidade mostrada é lux e confirme os filtros configurados no ESPHome. Se precisa de um valor preciso para verificar requisitos formais de iluminação, use um instrumento calibrado e o procedimento de medição aplicável. Para automação residencial, a variação repetível no ponto certo costuma ser a informação necessária.
+
+Quando os testes acabam, anote pinos, endereço I²C, lugar e intervalo no arquivo do dispositivo ou em um registro da casa. Uma foto de montagem mostra o sentido do sensor e a inscrição dos cabos para manutenção futura. Faça a última confirmação observando o gráfico durante o dia em que costuma usar o cômodo. Assim você consegue ver se o BH1750 está contando a história da luz que chega onde interessa.
+
+## Dois testes para escolher um limite que se repete
+
+Imagine uma sala em que você quer acender uma luminária só depois que a janela deixa de iluminar a mesa. Em uma tarde clara, leia o sensor próximo ao início do horário de trabalho e no momento em que você de fato procuraria o interruptor. Aguarde alguns dias e repita no mesmo lugar em uma tarde nublada. Faça uma terceira leitura depois que a lâmpada está acesa. Os três registros indicam quanto da alteração vem da janela e quanto o sensor recebe da luz que ele próprio vai ajudar a controlar. Se a faixa das situações se sobrepõe, reposicione o módulo e tente outra vez.
+
+Num corredor, uma pessoa pode fazer sombra no sensor enquanto passa e produzir uma queda curta. Para entender o efeito, acompanhe a entidade durante alguns minutos com a lâmpada apagada e simule o caminho que as pessoas fazem. Então deixe a porta aberta durante pelo menos dois intervalos de leitura. A diferença de duração sugere quanto tempo a condição deve permanecer antes de acionar qualquer automação. Se a unidade está instalada dentro de uma tampa plástica, mantenha essa tampa durante o teste para que as medições sejam comparáveis.
+
+Quando o objetivo é acompanhar a luz por uma semana, reúna as leituras perto dos horários de referência: manhã, meio da tarde e antes de acender a lâmpada. Mantenha uma anotação simples sobre o estado da cortina e sobre a incidência direta do sol. Ao comparar as duas tardes, a pergunta útil é se a faixa escura ocorreu na mesma posição e pelo tempo esperado. Um número sem registro de hora e posição diz pouco sobre a rotina.
+
+## Perguntas frequentes
+
+### O BH1750 mede qual grandeza?
+
+Ele mede iluminância no ponto e na direção em que o sensor está montado e o componente ESPHome informa o resultado em lux. Uma única leitura não descreve todo o cômodo nem a potência elétrica consumida pela lâmpada.
+
+### O sensor apareceu como 0x5C. Posso usar assim?
+
+Sim. Com a pinagem confirmada e o endereço visto nos logs, informe 0x5C na configuração do BH1750. A alternativa depende do pino de endereço do módulo.
+
+### Quais pinos usar no ESP32?
+
+No exemplo com o ESP32 clássico, usamos GPIO21 para SDA e GPIO22 para SCL. Confira a pinagem da sua placa. No ESPHome, os pinos devem coincidir com a ligação física.
+
+### Um valor zero sempre indica defeito?
+
+Iluminação muito baixa pode resultar em leitura próxima de zero. Teste com uma lâmpada e depois com o sensor coberto por alguns segundos. Se fica fixo ou a entidade está indisponível, verifique barramento, endereço e logs.
+
+### Qual valor usar para acender a luz automaticamente?
+
+Anote o valor no ponto instalado quando a luz já precisa ser acesa e quando ainda pode ficar apagada. Depois escolha limites distintos para ligar e desligar, com tempo de permanência, e veja se a luminária muda a leitura do próprio sensor.

@@ -1,0 +1,175 @@
+---
+title: Como montar um NAS para fazer backup dos computadores de casa
+description: Planeje um NAS para fazer backup de mais de um computador em casa, com espaço para versões, permissões por usuário e testes de recuperação.
+pubDate: 2026-12-13T18:00:00-03:00
+category: redes-wifi
+tags:
+  - NAS
+  - backup
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: NAS Synology DiskStation DS223j de duas baias, sem discos
+    brand: Synology
+    image: /images/produtos/synology-ds223j-2-baias.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0C8814GKB?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/2QFAPpm
+    pros:
+      - Armazenamento doméstico na rede local em duas baias
+      - DSM permite criar destinos separados e configurar tarefas de cópia
+    cons:
+      - O modelo da oferta vem sem discos
+      - Planeje outra cópia para recuperar dados se perder a unidade inteira
+  - name: Disco Synology HAT3300-4T da linha Plus, 4 TB
+    brand: Synology
+    image: /images/produtos/synology-hat3300-4tb.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0C7FPRSK3?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/1NqG6R5
+    pros:
+      - Está na lista de discos verificados para o DS223j nas condições publicadas
+      - Disco SATA de 3,5 polegadas para a baia compatível
+    cons:
+      - A capacidade útil depende da configuração das baias e da formatação
+      - Confira modelo, revisão e quantidade de discos na oferta
+faq:
+  - question: Um NAS com dois discos em espelho já é backup completo?
+    answer: O espelho pode ajudar o NAS a continuar disponível caso um disco falhe. Mantenha versões dos arquivos e outra cópia independente para situações como exclusão, comprometimento do NAS, roubo ou dano físico.
+  - question: Dois discos de 4 TB oferecem 8 TB disponíveis em espelho?
+    answer: Em RAID 1 com dois discos de 4 TB, a capacidade nominal do volume espelhado se aproxima da capacidade de um disco antes de formatação, sistema e outras reservas. A capacidade que aparece nos relatórios será diferente da soma dos rótulos.
+  - question: Posso fazer backup de Mac e Windows no mesmo NAS?
+    answer: Use destinos e permissões separados. Um Mac pode usar Time Machine em SMB quando o NAS oferece suporte. Windows tem Histórico de Arquivos para pastas cobertas ou pode usar outro aplicativo de backup compatível com destino de rede.
+  - question: Preciso liberar acesso pela internet?
+    answer: Para fazer cópias de computadores dentro de casa, use a rede local. Se houver necessidade de acesso remoto, avalie separadamente os recursos e configurações oficiais apropriados, sem expor compartilhamentos diretamente à internet.
+  - question: Como sei se o backup funciona?
+    answer: Confira se a tarefa terminou, localize uma versão com data, restaure um arquivo em pasta temporária e abra. Repita para os computadores e para a cópia que fica fora do NAS.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+
+Para fazer backup dos computadores de casa, monte um **NAS na rede local**, crie uma pasta de destino por computador ou pessoa e configure um aplicativo que mantenha versões dos arquivos. Depois, restaure um arquivo de teste numa pasta temporária. Guarde também uma cópia importante fora do NAS, de preferência com independência física ou de acesso em relação aos computadores. Esse conjunto ajuda a lidar tanto com um arquivo sobrescrito quanto com um problema que afete toda a unidade de armazenamento.
+
+Antes de comprar, anote quantos dados cada computador tem e quais pastas você precisa recuperar. Some a projeção de crescimento, estime espaço para versões e confira capacidade real na configuração escolhida. Um NAS de duas baias como o **Synology DS223j** pode receber discos separados compatíveis. Com dois discos espelhados, o volume troca parte da capacidade por tolerância a uma falha de disco. A proteção depende ainda da configuração, da tarefa de cópia e do teste de recuperação. [Especificações e recursos do Synology DS223j](https://www.synology.com/en-br/products/DS223j).
+
+## Faça uma lista do que quer recuperar
+
+Separe documentos, fotos, vídeos, arquivos de trabalho e outros dados que não conseguiria baixar novamente. Em cada computador, registre o que está em pastas pessoais comuns, o que fica em unidade adicional e o que depende de serviço online. Uma foto que aparece num aplicativo talvez esteja na nuvem com um marcador local. Para ter cópia, confira se o aplicativo permite baixar os originais ou exportar a pasta que deseja preservar. Também verifique se há arquivo que deve ficar apenas no computador ou em destino autorizado, como materiais profissionais sujeitos à política da organização.
+
+Decida quanto tempo de alterações aceita perder. Uma pasta usada todo dia pode precisar de cópia diária ou em frequência maior. Arquivos que mudam só ao fim do mês talvez aceitem outro ritmo. Escolha quanto tempo deve conseguir voltar. Se descobre uma sobregravação duas semanas depois, uma janela de dois dias não atende. Em uma família, um computador pode exigir arquivo de projeto com versões longas e outro guardar fotos que raramente mudam. Ensine cada pessoa a identificar a cópia e como solicitar recuperação quando precisar.
+
+Diferencie backup de arquivos, imagem do sistema e sincronização. Cópia de arquivos ajuda a recuperar documentos e versões. Uma imagem do sistema (solução que exige ferramenta própria compatível) pode servir a objetivos de restauração mais amplos. Uma pasta sincronizada mantém mudanças entre dispositivos, o que pode propagar exclusão. Se for usar sincronização para facilitar acesso, configure também versões e uma cópia independente das pastas críticas. Defina o que pretende testar. A versão antiga de um texto é um teste diferente de reinstalar um computador e recuperar todos os arquivos pessoais.
+
+## Dimensione a capacidade útil antes de escolher discos
+
+Some o tamanho das pastas protegidas hoje. Se um PC tem 320 GB, outro 450 GB e o Mac 230 GB, a primeira cópia simples seria da ordem de 1 TB, antes de diferenças de formato, compressão e itens excluídos. Some o crescimento previsto e espaço para versões. Podem existir arquivos grandes regravados com frequência ou bibliotecas que crescem a cada projeto. Um programa incremental pode economizar espaço, mas o resultado depende de quais mudanças ele guarda e do limite de retenção. Reavalie depois que observar o crescimento real nos primeiros ciclos.
+
+Se usar **dois discos de 4 TB em RAID 1**, a capacidade nominal aproximada do espelho equivale à de um disco antes das reservas. O sistema pode mostrar uma unidade de medida diferente de TB e usar espaço para formatação, sistema, versões e metadados. Para quem quer guardar 1 TB de originais, dois discos em espelho podem oferecer espaço para versões e crescimento, conforme detalhes do volume. Se a família já tem volume grande de vídeos, faça a conta com o maior total projetado e estime quanto espaço quer deixar livre para manutenção.
+
+Planeje a capacidade fora do NAS. Se usa um disco externo para uma terceira cópia, reserve espaço para arquivos que realmente quer recuperar. Um dispositivo pequeno pode ser suficiente para documentos insubstituíveis e deixar de fora arquivos que teria como baixar de novo. A estratégia pode combinar cópia local para restauração rápida com uma cópia guardada em outro local apropriado. Avalie acesso e criptografia. Mantenha senha e chave de recuperação guardadas de forma que alguém autorizado consiga encontrá-las quando o computador principal falhar.
+
+Defina quem administra o aparelho e como compartilha o custo. Discos, energia, espaço, possíveis serviços de destino e eventual substituição entram na conta. Se há poucas pastas e uma pessoa só, pode começar por outra solução que já usa. Um NAS faz mais sentido quando mais de um aparelho se beneficia do mesmo destino e você tem como manter atualizações e verificar tarefas. Em instalações domésticas, é comum precisar de pouco desempenho no início e de organização de cota bem definida desde o primeiro dia.
+
+## Escolha um NAS e discos com referências verificáveis
+
+### Synology DS223j de duas baias
+
+O **Synology DiskStation DS223j** da oferta vem sem discos. Tem duas baias SATA, rede Gigabit Ethernet e usa o DSM para criar volume, contas e pastas compartilhadas. O fabricante descreve recursos que dependem da versão do sistema e da configuração, inclusive Btrfs em versões indicadas. Confira no manual e no centro de produtos quais funcionalidades estão disponíveis na revisão que você vai usar. Para manter backups dos computadores, a primeira exigência é espaço e permissão de escrita no destino separado. [Página de produto Synology DS223j](https://www.synology.com/en-br/products/DS223j). [Manual de instalação DS223j](https://kb.synology.com/en-us/HIGs/DS223j_HIG/1).
+
+![NAS Synology DiskStation DS223j de duas baias, sem discos](/images/produtos/synology-ds223j-2-baias.webp)
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0C8814GKB?tag=nerdcaseiro-20" store="amazon" source="montar-nas-backup-computadores-casa" />
+
+<AffiliateButton href="https://meli.la/2QFAPpm" store="mercadolivre" source="montar-nas-backup-computadores-casa" />
+
+A conexão de rede do aparelho faz parte do caminho. Para uma montagem comum, conecte o NAS ao roteador ou switch da rede principal com cabo e deixe-o ligado durante as janelas de backup. Computadores podem usar Ethernet quando disponível ou o Wi-Fi principal. Se o primeiro backup inclui centenas de gigabytes, programe uma janela maior e tenha condições de o computador ficar acordado conforme as configurações previstas. Para as sessões seguintes, o comportamento depende do programa e do que mudou.
+
+### Disco Synology HAT3300-4T de 4 TB
+
+O **HAT3300-4T**, da linha Plus de discos SATA de 3,5 polegadas da Synology, aparece na lista de unidades verificadas para o DS223j com a versão de firmware publicada. Confira o código e a quantidade. Uma oferta de disco único ainda exige outra unidade se você quer montar o espelho com duas baias. Ao comparar outros discos, busque modelo completo e eventualmente a revisão, não só a marca, série e capacidade. Se já tem disco com fotos ou outro conteúdo, faça cópia e considere outro para a instalação. A criação do volume pode apagar dados dos discos que você selecionar. [Lista de compatibilidade de unidades do DS223j](https://www.synology.com/en-us/compatibility?category=hdds_no_ssd_trim&model=DS223j&search_by=products).
+
+![Disco Synology HAT3300-4T da linha Plus, 4 TB](/images/produtos/synology-hat3300-4tb.webp)
+
+<AffiliateButton href="https://www.amazon.com.br/dp/B0C7FPRSK3?tag=nerdcaseiro-20" store="amazon" source="montar-nas-backup-computadores-casa" />
+
+<AffiliateButton href="https://meli.la/1NqG6R5" store="mercadolivre" source="montar-nas-backup-computadores-casa" />
+
+Dois discos de mesma capacidade podem simplificar o planejamento. Em um espelho, o menor entre os dois tende a determinar a capacidade disponível. Se prevê trocar discos mais tarde, veja os métodos suportados de migração ou crescimento do conjunto antes de comprar. Planeje com as instruções do fabricante, proteja os dados em destino independente e teste a cópia antes de mudar o armazenamento. Evite tratar a possibilidade de expandir capacidade como substituto para estimar o espaço que já precisa.
+
+<ComparisonTable rows={[{"name":"NAS Synology DiskStation DS223j de duas baias, sem discos","brand":"Synology","stores":[{"store":"amazon","url":"https://www.amazon.com.br/dp/B0C8814GKB?tag=nerdcaseiro-20"},{"store":"mercadolivre","url":"https://meli.la/2QFAPpm"}],"highlight":"Armazenamento doméstico na rede local em duas baias"},{"name":"Disco Synology HAT3300-4T da linha Plus, 4 TB","brand":"Synology","stores":[{"store":"amazon","url":"https://www.amazon.com.br/dp/B0C7FPRSK3?tag=nerdcaseiro-20"},{"store":"mercadolivre","url":"https://meli.la/1NqG6R5"}],"highlight":"Está na lista de discos verificados para o DS223j nas condições publicadas"}]} source="montar-nas-backup-computadores-casa" />
+
+## Configure o aparelho e as pastas de destino
+
+Instale os discos nas baias conforme o guia do modelo e ligue o NAS à rede local. Use o fluxo oficial de descoberta e configuração, que leva à interface DSM. Registre versão do sistema e mantenha as atualizações da fabricante. Crie uma conta administrativa com credenciais próprias e as proteções que a fabricante disponibiliza para o modelo. Para as rotinas dos computadores, use contas com acesso limitado às pastas de que precisam. Um computador de crianças ou visita não precisa enxergar a cópia de trabalho de outro morador.
+
+Crie a configuração de armazenamento prevista e confira exatamente quais discos serão usados antes de permitir uma inicialização. Depois faça uma pasta de destino por máquina, ou um arranjo segregado que faça sentido para o programa. Dê nomes como “Backup-PC-estudio” ou “TimeMachine-Mac-sala”. No painel de permissões, permita leitura e gravação à conta correta. Em rede familiar, restringir as outras contas ajuda a evitar apagar arquivos por engano. Use cotas compatíveis com as tarefas e observe quando o uso se aproxima do limite. Um computador que cresce rápido pode consumir espaço reservado a outro.
+
+Defina um mapa simples de recuperação. Anote o nome de cada computador, o aplicativo usado, as pastas protegidas, a unidade de destino e quem tem credenciais. Guarde essa informação de forma acessível a quem deve conseguir recuperar os arquivos, sem expor senha no nome do compartilhamento ou em um bilhete público. Se alguém reinstalar um computador, o registro permite reencontrar o destino. Depois de ajustar uma cota, abra a interface do programa de backup e confirme que a tarefa ainda aponta para a pasta certa.
+
+Mantenha o backup na rede local se a finalidade é doméstica. Não publique o compartilhamento SMB diretamente na internet. Se a sua rotina pede acesso de fora, veja separadamente as opções oficiais apropriadas e quem terá autorização. Uma configuração para cópia local não precisa abrir acesso geral ao NAS. Evite deixar a conta administrativa montada como unidade de trabalho diário. Um programa ou usuário com permissão para escrever em todas as cópias aumenta o alcance de uma exclusão por engano. Para ampliar acesso de outra pessoa, decida pasta, direitos e credencial específica.
+
+## Ative o backup de cada computador
+
+### Windows com Histórico de Arquivos
+
+Na versão do Windows em que o Histórico de Arquivos oferece destino de rede, procure a área correspondente no Painel de Controle. Escolha a opção de selecionar unidade, indique o compartilhamento de rede que criou, autentique com a conta daquela tarefa e ative. A Microsoft descreve que o Histórico de Arquivos acompanha pastas padrão e permite incluir outras via bibliotecas, conforme a versão. Confirme diretamente quais pastas vão ser copiadas. Um diretório de projeto em outra unidade pode ficar de fora se não entrou na configuração. [Configuração e recuperação com Histórico de Arquivos, Microsoft](https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history).
+
+Antes de deixar a primeira cópia em execução, abra uma pasta de teste. Coloque uma pequena amostra, verifique se está incluída e deixe o backup rodar. A seguir, altere a amostra e deixe um segundo ciclo acontecer. Na restauração, escolha uma pasta separada quando possível para não sobrescrever o arquivo atual. Confirme de que época veio, abra e compare o conteúdo. Esse procedimento evita confundir aparecimento do NAS no Explorador com sucesso da cópia pelo programa.
+
+### Mac com Time Machine por SMB
+
+Configure no NAS um destino compatível com **Time Machine sobre SMB** e use a documentação da versão do DSM. A Apple informa o suporte ao protocolo SMB para NAS de terceiros apropriados. No Mac, procure Time Machine em Ajustes do Sistema e adicione o disco de backup na rede. Confira permissões e espaço de armazenamento. Se optar por criptografar, prepare cópia da senha de acesso e tenha certeza de que consegue restaurar em condição de perda da máquina. Verifique se o volume está selecionado pela primeira vez e observe o relatório da primeira cópia. [Destinos compatíveis com Time Machine, Apple](https://support.apple.com/pt-br/102423).
+
+Quando o computador não aparece no NAS ou a pasta não aparece no Mac, comece conferindo se os dois estão na rede principal, se o compartilhamento está habilitado para a função e se entrou na conta com direito de gravação. Se tiver computadores separados entre rede principal e rede de convidados, preserve a separação e mude para o ponto apropriado. Um erro de permissão pode surgir quando a senha daquela conta mudou. Atualize no aplicativo de origem e confirme conclusão por data, tamanho e tentativa de recuperação.
+
+### Outros computadores e bibliotecas fora da pasta pessoal
+
+Use ferramenta de backup que declare suporte a destino de rede e versionamento ou que possa montar o compartilhamento com permissões adequadas. Confira se é possível restaurar sem o computador original. Pastas sincronizadas, arquivos de máquinas virtuais e bibliotecas abertas podem exigir procedimento próprio. Leia a documentação antes de copiar o arquivo em uso. Para um computador que só liga nos fins de semana, ajuste a agenda à disponibilidade do equipamento. Falhas repetidas por desligamento devem aparecer na verificação semanal e ser corrigidas enquanto os dados originais estão acessíveis.
+
+## Organize as cotas e simule um dia de recuperação
+
+Dê espaço para a primeira cópia de cada aparelho e observe a mudança após uma semana. Se três computadores fazem backup às 19h, eles podem usar rede e disco ao mesmo tempo. Experimente distribuir o horário de tarefas que copiam muita coisa. Um notebook que costuma dormir às 22h precisa ter uma janela antes disso ou usar método que retome o envio quando voltar a ficar disponível. Veja na página do aplicativo se há tarefa que fica parada por falta de destino. Não ajuste a retenção só porque o primeiro backup foi rápido. Os arquivos que mudam ao longo do mês é que indicarão quanto histórico cabe.
+
+Use cotas para impedir que um Mac com muitos vídeos ocupe toda a área necessária ao Windows. Registre as regras e veja o modo como cada ferramenta lida com pouco espaço. Algumas substituem versões mais antigas quando chegam a um limite, outras interrompem a tarefa. Um aviso de falta de espaço pode aparecer no programa de origem antes de alguém perceber no NAS. Se precisar diminuir o que protege, confira as pastas excluídas antes. Uma pasta grande de mídia original pode ser importante, enquanto cópias de arquivos já salvos e disponíveis em outro local podem ter menor prioridade.
+
+Faça um ensaio em que o computador que criou a cópia não está disponível. Use outro aparelho autorizado, abra a ferramenta de restauração ou acesse a versão indicada e tente recuperar um documento de teste. Verifique se consegue localizar onde está a chave ou usar a conta prevista. Guarde o arquivo restaurado numa pasta separada e confira data, nome e conteúdo. No fim, anote quais partes dependem do computador original e prepare forma de recuperação independente quando necessário. Se o programa exige software próprio, registre o caminho oficial para instalá-lo no dispositivo de recuperação.
+
+Teste um item de cada classe que considera importante. Abra um documento, reproduza um vídeo e confira se uma biblioteca de fotos pode ser remontada ou se é preciso exportar imagens originais. Se precisa preservar permissões ou estrutura de diretórios, verifique a recuperação de uma pasta pequena com mais de um arquivo. Compare também o tempo gasto para copiar. Recuperar uma pasta de trabalho para usar hoje pode ser rápido pelo NAS, enquanto recompor uma máquina inteira exige planejar espaço temporário e o período em que ficará indisponível. Um ensaio registrado ajuda a prever o que fazer em cada caso.
+
+## Faça uma segunda cópia independente e teste a restauração
+
+O espelho pode preservar acesso após falha de um disco. Se alguém apaga uma pasta, altera todos os arquivos ou se perde o aparelho inteiro, as duas baias estão sujeitas ao mesmo acontecimento. Programe outra cópia para um disco externo que possa ser guardado separado, ou destino remoto apropriado, conforme o que você consegue manter. Com o Hyper Backup compatível, o NAS pode enviar pastas a destinos como armazenamento externo. Confirme se o backup é de múltiplas versões e como abrir e restaurar os arquivos. [Hyper Backup para disco externo e outros destinos, Synology](https://kb.synology.com/en-us/DSM/tutorial/How_to_back_up_your_data_to_local_shared_folders_or_USB_with_Hyper_Backup).
+
+Quando fizer uma cópia offline, siga a retirada segura e guarde em local separado adequado. Registre a data e teste restaurar um item periodicamente. Se usa criptografia, verifique a senha e as chaves em um procedimento de recuperação com uma amostra, sem mexer na versão original. Pense em quanto tempo precisaria para voltar a trabalhar. Uma cópia local pode facilitar recuperar arquivos grandes. Outra cópia fora do local protege se houver problema que afete todos os aparelhos da casa. Inclua o acesso de quem deve conseguir usar cada destino.
+
+Para testar de ponta a ponta, escolha um arquivo importante conhecido, faça uma cópia de amostra e recupere uma versão para uma pasta temporária. Abra o arquivo no aplicativo adequado. Repita com fotos ou vídeos se representam parte importante dos dados. Veja se preservou data, qualidade ou outros atributos de que precisa. Faça o mesmo a partir da cópia fora do NAS. A validação de integridade do aplicativo ajuda. A restauração testada mostra se você tem também as permissões, chaves e ferramentas necessárias.
+
+Combine uma revisão regular. Conferir quando foi a última execução, quanto espaço resta, se uma máquina nova passou a fazer backup e se o disco externo foi alternado já cobre problemas frequentes. Se adiciona nova pasta de trabalho, confirme inclusão. Se muda senha ou roteador, teste uma cópia pequena. Se o objetivo é recuperar de perda completa de um notebook, anote o caminho de reinstalação e quais arquivos e credenciais precisa recuperar antes. Um NAS de duas baias atende melhor quando cada computador tem um destino conhecido, a janela de versões é suficiente e a família já abriu pelo menos um arquivo restaurado de cada cópia.
+
+## Perguntas frequentes
+
+### Um NAS com dois discos em espelho já é backup completo?
+
+O espelho pode ajudar o NAS a continuar disponível caso um disco falhe. Mantenha versões dos arquivos e outra cópia independente para situações como exclusão, comprometimento do NAS, roubo ou dano físico.
+
+### Dois discos de 4 TB oferecem 8 TB disponíveis em espelho?
+
+Em RAID 1 com dois discos de 4 TB, a capacidade nominal do volume espelhado se aproxima da capacidade de um disco antes de formatação, sistema e outras reservas. A capacidade que aparece nos relatórios será diferente da soma dos rótulos.
+
+### Posso fazer backup de Mac e Windows no mesmo NAS?
+
+Use destinos e permissões separados. Um Mac pode usar Time Machine em SMB quando o NAS oferece suporte. Windows tem Histórico de Arquivos para pastas cobertas ou pode usar outro aplicativo de backup compatível com destino de rede.
+
+### Preciso liberar acesso pela internet?
+
+Para fazer cópias de computadores dentro de casa, use a rede local. Se houver necessidade de acesso remoto, avalie separadamente os recursos e configurações oficiais apropriados, sem expor compartilhamentos diretamente à internet.
+
+### Como sei se o backup funciona?
+
+Confira se a tarefa terminou, localize uma versão com data, restaure um arquivo em pasta temporária e abra. Repita para os computadores e para a cópia que fica fora do NAS.
