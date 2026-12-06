@@ -72,6 +72,10 @@ têm bloco `faq`).
 1. **Verificar estoque** de cada produto (`curl` na página `/dp/<ASIN>` + `id="availability"` e
    `id="add-to-cart-button"`; caso ambíguo, Browser pane). Sem estoque → trocar.
 2. **Imagem no corpo** onde o produto é citado — sem bloco numerado rígido.
+   Para cada produto, procure a mesma versão na Amazon e no Mercado Livre. Se estiver à venda nas duas,
+   valide e mostre os dois links de afiliado junto da indicação e na ficha. Se somente uma oferta
+   puder ser validada, use essa oferta. Trate kits ou versões diferentes como opções separadas.
+   Achadinhos usam exclusivamente Mercado Livre.
 3. **Abanou: imagem do Wikimedia Commons** sempre que ilustrar melhor o artigo e/ou quando as
    fotos de produto não bastarem (decisão do usuário, 11/09/2026). Vale para o post que discute
    **espécie, raça, planta ou anatomia** — o que nenhuma foto de anúncio mostra. Confira a
