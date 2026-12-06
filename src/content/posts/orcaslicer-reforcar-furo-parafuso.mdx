@@ -7,6 +7,15 @@ tags: ["OrcaSlicer","impressão 3D","fatiamento"]
 author: 'Márcio Costa'
 draft: false
 featured: false
+products:
+  - name: 'Filamento Masterprint PETG preto 1,75 mm 1 kg'
+    brand: 'Masterprint'
+    image: '/images/produtos/masterprint-petg-preto.webp'
+    stores:
+      - store: 'amazon'
+        url: 'https://www.amazon.com.br/dp/B09WY3MSXN?tag=nerdcaseiro-20'
+      - store: 'mercadolivre'
+        url: 'https://meli.la/1w6a996'
 faq:
   - question: "Aumentar o preenchimento da peça inteira resolve o mesmo problema?"
     answer: "Aumentar o preenchimento altera uma área maior da peça. O modificador permite comparar paredes adicionais só na região que envolve o furo."
@@ -15,6 +24,8 @@ faq:
   - question: "O reforço do fatiador garante que o parafuso aguente carga?"
     answer: "A resistência depende de material, geometria, posição das camadas e aperto. Para validar o resultado, use uma amostra não crítica com as mesmas condições de impressão."
 ---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
 
 Quando um parafuso atravessa uma peça impressa, a carga fica concentrada em uma região pequena. Aumentar o número de paredes do modelo todo muda o consumo de material e o tempo em áreas que talvez não precisem de alteração. No **OrcaSlicer**, um modificador permite testar **mais perímetros na região do furo**. O que decide se a alteração foi aplicada é o caminho das linhas na prévia.
 
@@ -39,6 +50,29 @@ Quando o furo é inclinado, visualize a montagem pela lateral. Um cilindro verti
 No modo **Objetos**, selecione o modificador, abra as configurações de resistência disponíveis e procure **Wall loops**, ou **número de paredes**. Aumente esse valor em uma unidade em relação ao perfil usado e fatie novamente. Começar com uma alteração pequena facilita ver o efeito e evita confundir a mudança com um ajuste global.
 
 A [wiki do OrcaSlicer sobre paredes](https://github.com/OrcaSlicer/OrcaSlicer/wiki/strength_settings_walls) explica a função dos perímetros e observa que aumentar sua quantidade pode alterar o tempo de impressão. Se o ajuste não aparece na lista do modificador, confirme a versão, o modo de parâmetros e o objeto escolhido. Selecionar a peça principal em vez do modificador pode aplicar o novo valor ao modelo inteiro.
+
+<figure>
+  <svg viewBox="0 0 640 245" role="img" aria-label="Vista de uma camada comparando dois perímetros em volta do furo com quatro perímetros na região do modificador." style="display:block;width:100%;height:auto;border-radius:12px">
+    <rect width="640" height="245" fill="#edf3f7" />
+    <g fill="#163149" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <rect x="18" y="22" width="293" height="200" rx="12" fill="#fff" /><rect x="329" y="22" width="293" height="200" rx="12" fill="#fff" />
+      <text x="164" y="53">Duas paredes</text>
+      <text x="476" y="53">Quatro paredes locais</text>
+      <circle cx="476" cy="126" r="57" fill="none" stroke="#617587" stroke-width="2" stroke-dasharray="6 5" />
+      <circle cx="164" cy="126" r="24" fill="none" stroke="#047075" stroke-width="5" />
+      <circle cx="164" cy="126" r="34" fill="none" stroke="#047075" stroke-width="5" />
+      <circle cx="476" cy="126" r="24" fill="none" stroke="#047075" stroke-width="5" />
+      <circle cx="476" cy="126" r="32" fill="none" stroke="#047075" stroke-width="5" />
+      <circle cx="476" cy="126" r="40" fill="none" stroke="#047075" stroke-width="5" />
+      <circle cx="476" cy="126" r="48" fill="none" stroke="#047075" stroke-width="5" />
+      <text x="164" y="132" font-size="14">furo</text>
+      <text x="476" y="132" font-size="14">furo</text>
+      <text x="164" y="203" font-size="16">Perfil original</text>
+      <text x="476" y="203" font-size="16">Com modificador</text>
+    </g>
+  </svg>
+  <figcaption>Esquema sem escala. Compare a mesma camada nos dois fatiamentos. O contorno tracejado delimita a área em que o modificador atua.</figcaption>
+</figure>
 
 ### Leia a prévia antes de imprimir
 
@@ -101,6 +135,14 @@ Use ferragens compatíveis e o mesmo método de aperto nas duas. Se o parafuso d
 Observe se a falha se inicia na união entre camadas ou no material sólido em volta. Volte à orientação da impressão se a abertura segue um plano que o esforço separa. Uma geometria arredondada na transição, apoio diferente ou espessura maior também pode ser relevante. Teste cada decisão em amostra adequada. Separar o ajuste de perímetros das mudanças de desenho evita atribuir todo ganho ao modificador só porque ele foi a última opção usada.
 
 Depois da prova, identifique as amostras com orientação e número de paredes. Em uma segunda rodada, use o mesmo ponto para aplicar movimento e o mesmo padrão de montagem. Se houve mudança de rolo, ambiente ou temperatura, anote. Uma pequena diferença no resultado vale ser olhada em mais de uma amostra antes de concluir. A oficina ganha um registro de qual condição melhorou e de qual defeito permaneceu.
+
+Se a peça final será em PETG, imprima as duas amostras com o mesmo rolo e perfil. O **Masterprint PETG preto de 1,75 mm** é uma opção de material para quem já usa PETG e tem uma impressora compatível. Teste com o parafuso e a arruela da montagem real, mantendo orientação, altura de camada e demais ajustes iguais nos dois corpos de prova.
+
+![Filamento Masterprint PETG preto 1,75 mm 1 kg](/images/produtos/masterprint-petg-preto.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B09WY3MSXN?tag=nerdcaseiro-20" source="orcaslicer-reforcar-furo-parafuso" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/1w6a996" source="orcaslicer-reforcar-furo-parafuso" />
 
 ## Leve o ajuste para a peça inteira só quando o ensaio responder
 

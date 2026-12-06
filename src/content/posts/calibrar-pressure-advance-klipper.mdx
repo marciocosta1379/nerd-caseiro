@@ -7,12 +7,21 @@ tags: ["Klipper","Pressure Advance","impressão 3D"]
 author: 'Márcio Costa'
 draft: false
 featured: false
+products:
+  - name: 'Bambu Lab PLA Lite preto 1 kg'
+    brand: 'Bambu Lab'
+    image: '/images/produtos/bambu-lab-pla-lite-black.webp'
+    stores:
+      - store: 'amazon'
+        url: 'https://www.amazon.com.br/dp/B0FR72395F?tag=nerdcaseiro-20'
 faq:
   - question: "Qual fator devo usar na torre de Pressure Advance?"
     answer: "O guia do Klipper sugere 0,005 para extrusor direto e 0,020 para Bowden longo. O fator multiplica a altura medida para encontrar o valor da rampa naquele ponto."
   - question: "Posso aproveitar o número do perfil de outro filamento?"
     answer: "Faça uma impressão curta para conferir e repita a torre se os cantos mudarem. O valor depende do bico, do extrusor, do material e da condição de impressão."
 ---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
 
 O melhor ponto da torre de Pressure Advance é a faixa em que o canto sai definido e a linha continua cheia dos dois lados da curva. Perto da base, o plástico pode fazer uma barriga quando a impressora desacelera. Mais para cima, o excesso de compensação pode afinar a parede antes da mudança de direção. A calibração consiste em achar a faixa entre esses dois defeitos, medir sua altura e converter a medida em um valor para o Klipper.
 
@@ -39,6 +48,12 @@ Registre também a largura de linha e a altura de camada usadas. Ao imprimir com
 Um limite volumétrico do fatiador pode reduzir a velocidade real pedida ao G-code. Assim, escolher cem milímetros por segundo na interface e ver oitenta na prévia é possível. Observe a visualização por velocidade ou vazão para checar se a camada mantém boas retas rápidas. Caso o perfil esteja pedindo mais material do que sua impressora costuma empurrar, ajuste a preparação antes de interpretar a torre. Se o extrusor está perdendo passos ou a parede fica aberta em trechos longos, o ensaio deixou de isolar a variável que você quer medir.
 
 A primeira camada precisa aderir por tempo suficiente para que as quinas da peça permaneçam na mesa. Uma torre com a base descolada inclina e altera a altura que você mede. Ajeite a superfície de impressão, a condição da mesa e o procedimento normal da máquina antes de iniciar. A saia é separada da peça. Se usar uma borda para segurar a base, mantenha a medição a partir do verdadeiro fundo da torre quadrada.
+
+Se você pretende usar **Bambu Lab PLA Lite preto de 1,75 mm** no dia a dia, use esse mesmo filamento para a torre e para a peça de confirmação. O rolo é um exemplo de consumível para uma impressora FDM compatível configurada com Klipper. Ilumine a torre de lado para enxergar as transições e guarde o resultado junto ao perfil desse rolo.
+
+![Bambu Lab PLA Lite preto 1 kg](/images/produtos/bambu-lab-pla-lite-black.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B0FR72395F?tag=nerdcaseiro-20" source="calibrar-pressure-advance-klipper" />
 
 ## Fatie um quadrado oco para expor a transição
 
@@ -89,6 +104,29 @@ Trace a faixa mentalmente em cada lado. Se um canto parece bom dos 13 aos 18 mm 
 Para medir, mantenha a ferramenta paralela à direção vertical da peça. Encoste a referência na base da torre e marque onde fica a faixa escolhida. Meça uma segunda vez em outro canto para flagrar uma inclinação ou confusão com uma pequena saliência da primeira camada. Se a torre se soltou e ganhou um pé curvado, uma medição precisa desse pé ainda será uma referência ruim. Refazer uma peça curta e bem presa pode economizar tentativas ao aplicar um número tirado de uma torre deformada.
 
 Use o acabamento das paredes como contexto. Em um filamento com brilho que muda conforme a velocidade, um trecho escuro pode parecer um buraco na foto. Olhe a mesma área com a luz em outro ângulo ou passe a unha de leve na parede já fria. A textura real do depósito e a continuidade da linha interessam mais que a cor do reflexo.
+
+<figure>
+  <svg viewBox="0 0 640 245" role="img" aria-label="Três cantos da torre. O ajuste baixo mostra excesso no vértice, o intermediário mantém a linha regular, e o alto mostra trecho fino antes de virar." style="display:block;width:100%;height:auto;border-radius:12px">
+    <rect width="640" height="245" fill="#edf3f7" />
+    <g fill="#163149" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+      <rect x="15" y="22" width="196" height="200" rx="12" fill="#fff" /><rect x="222" y="22" width="196" height="200" rx="12" fill="#fff" /><rect x="429" y="22" width="196" height="200" rx="12" fill="#fff" />
+      <text x="113" y="54">Baixo</text>
+      <text x="320" y="54">Faixa candidata</text>
+      <text x="527" y="54">Alto</text>
+      <g fill="none" stroke="#047075" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M55 112H161V168" />
+        <path d="M262 112H368V168" />
+        <path d="M469 112H526 M548 112Q575 112 575 137V168" />
+      </g>
+      <path d="M526 112H548" stroke="#047075" stroke-width="4" />
+      <circle cx="161" cy="112" r="14" fill="#047075" />
+      <text x="113" y="201" font-size="16">Excesso no canto</text>
+      <text x="320" y="201" font-size="16">Linha uniforme</text>
+      <text x="527" y="201" font-size="16">Linha fina antes do canto</text>
+    </g>
+  </svg>
+  <figcaption>Esquema de leitura. Compare vários cantos e procure a faixa da torre com linha uniforme e vértice definido.</figcaption>
+</figure>
 
 ## Faça a conta com o fator que você usou
 
