@@ -1,0 +1,141 @@
+---
+title: Como descobrir se o notebook aceita upgrade de memória RAM
+description: Descubra se a memória RAM do seu notebook pode ser ampliada. Confira a ficha do modelo, o tipo de pente, a memória soldada e o limite de capacidade.
+pubDate: 2026-12-20T21:00:00.000Z
+category: home-office
+tags:
+  - notebook
+  - RAM
+  - SO-DIMM
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Kingston ValueRAM KVR32S22S8/8, 8 GB DDR4-3200 SODIMM
+    brand: Kingston
+    image: /images/produtos/kingston-kvr32s22s8-8-ddr4.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B07ZVHG9ZP?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/2uMnHxA
+faq:
+  - question: Slots usados no Gerenciador de Tarefas provam que posso expandir?
+    answer: Use o dado como pista. Confirme na documentação do código completo do notebook se o encaixe existe, é acessível e atende ao módulo.
+  - question: Toda memória de notebook é SODIMM?
+    answer: Há modelos com SODIMM, memória soldada e outras configurações. Procure o formato previsto no manual do seu modelo.
+  - question: Posso instalar um SODIMM DDR4 num notebook DDR5?
+    answer: Use a geração indicada. DDR4 e DDR5 têm requisitos e conectores diferentes.
+  - question: O que significa memória soldada mais um slot?
+    answer: Uma parte vem integrada à placa. O slot permite instalar ou substituir um módulo compatível respeitando as capacidades documentadas.
+  - question: Como verificar se a instalação funcionou?
+    answer: Confira o total no firmware e no Windows. Teste a estabilidade com a rotina que motivou a expansão e compare as informações com a capacidade esperada.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Para descobrir se um notebook aceita upgrade de memória RAM, anote o código completo do aparelho e procure na ficha ou manual de serviço do fabricante a seção de memória. Veja se ela é soldada, se há slot SODIMM disponível e qual capacidade máxima o notebook aceita por slot e no total. O Gerenciador de Tarefas ajuda a conferir capacidade, velocidade e os encaixes informados ao Windows. Use esses dados como pista e confirme pela documentação do modelo exato. Com a geração DDR, o formato e a capacidade definidos, compare um módulo cujo código corresponda à sua configuração.
+
+O nome comercial da tampa costuma ser menos específico que o necessário para comprar. Uma família de notebook pode ter várias placas, processadores e tipos de memória. Alguns saem com 8 GB soldados e espaço para mais um módulo. Outros têm dois slots, cada um ocupado ou livre conforme a configuração. Também existem modelos com toda a memória integrada à placa, nos quais a RAM original fica como foi comprada. Escreva a identificação completa, incluindo letras e números do código, antes de confiar numa instalação feita em vídeo para um notebook de aparência parecida.
+
+## Comece pelo código do notebook inteiro
+
+Procure a etiqueta na parte inferior ou no aplicativo oficial de suporte do fabricante. No Windows, você pode abrir Informações do Sistema e verificar Fabricante e Modelo do Sistema. Compare o texto com a etiqueta e com a instalação original se o código comercial aparece em outro lugar. Guarde número de série para consulta privada se o portal oficial pedir. Em publicações ou capturas para fóruns, o modelo basta na maioria dos casos. A etiqueta de processador e o nome da linha não identificam por si mesmos a placa usada nem a montagem de memória daquele lote.
+
+Abra a página de suporte do fabricante e procure ficha técnica, manual de serviço ou lista de peças associadas ao produto. Veja se existe uma tabela com variantes e identifique a que corresponde ao código. A informação pode aparecer como memória integrada, soldada, onboard, slot de expansão ou quantidade de soquetes. Procure também o limite por slot. Uma nota como um slot até 16 GB com 8 GB soldados descreve uma situação diferente de aceitar até 16 GB somando tudo. Observe se a documentação fala em capacidade instalada, opções fornecidas de fábrica ou capacidade máxima compatível.
+
+Se encontrou mais de um documento, dê prioridade ao que identifica sua revisão e o código completo. Uma tabela de série pode ter linhas distintas para processadores, tamanho de tela ou geração. Use a linha da unidade que você tem. Em notebooks corporativos, o portal de peças pode mostrar o que veio de fábrica e a documentação de serviço mostrar o que pode mudar. Faça uma anotação que distinga essas duas informações. Um equipamento comprado com 8 GB tem uma configuração de origem. A possibilidade de subir para 16 ou 32 GB depende da placa e do suporte descrito.
+
+## Use o Windows para confirmar o que está em funcionamento
+
+Abra o Gerenciador de Tarefas e em Desempenho escolha Memória. Veja o total disponível, a velocidade reportada e, quando existe, a linha de slots usados. Compare com as informações em Sistema sobre a RAM instalada. O Windows recebe informações de firmware e do hardware, e a representação pode variar. Uma anotação de slots ajuda a levantar hipóteses, mas não prova que uma posição está fisicamente livre e acessível. Verifique o manual do notebook antes de comprar uma peça ou abrir a tampa para ver. [Microsoft Learn, informações de memória física](https://learn.microsoft.com/pt-br/windows/win32/cimwin32prov/win32-physicalmemory)
+
+Se tiver familiaridade com ferramentas de inventário, consulte as propriedades que o sistema oferece sobre capacidade de cada dispositivo reportado, tipo de memória, número de peça e velocidade configurada. A classe Win32_PhysicalMemory da Microsoft documenta alguns desses campos. Uma propriedade vazia ou genérica pode ser comum conforme a informação entregue pelo firmware. Faça a leitura para comparar com o manual e com o módulo instalado. Se o programa mostra uma peça com código conhecido e você tem outro slot disponível na ficha, fica mais fácil pesquisar uma memória compatível com o conjunto.
+
+Às vezes o Windows mostra menos memória disponível que a capacidade anunciada. Hardware reservado, incluindo gráfica integrada dependendo da plataforma, pode usar parte do total. Veja o valor instalado e o disponível como duas informações complementares. Se você achava que tinha um módulo a menos porque a quantidade utilizável não era um número inteiro, leia o total instalado e o relatório de firmware. Um programa também pode exibir velocidade em unidades diferentes. Consulte o significado da unidade antes de concluir que o módulo não opera como o anunciado.
+
+## Diferencie soldada, um slot e dois slots
+
+Se a documentação diz que toda a memória está soldada e que o equipamento não tem slot de expansão, o upgrade por módulo não se aplica. A capacidade escolhida na compra faz parte da configuração da placa. Isso é comum em algumas linhas compactas. Alguns fabricantes usam descrições como LPDDR onboard. Consulte a documentação do produto exato para decidir. Quando a memória do notebook chegou ao limite, observe se reduzir carga de aplicativos ou ajustar a rotina atende antes de considerar trocar o equipamento. O nível de uso mostra se a limitação é realmente a RAM.
+
+Se há uma parte soldada e um slot, confira se o slot veio vazio. A ficha pode indicar 8 GB na placa e um módulo instalado de fábrica, dependendo da variante. Com um encaixe livre, vale comparar módulos na capacidade que o fabricante admite. Com um encaixe ocupado, teria de retirar o módulo atual e substituir. A memória soldada permanece no total. Por exemplo, uma unidade compatível com 8 GB soldados mais um módulo de 8 GB pode chegar a 16 GB nessa combinação. A possibilidade de subir para outro total depende dos limites oficiais da máquina.
+
+Se há dois slots, identifique quais estão ocupados. Um notebook com 8 GB pode ter uma peça de 8 GB ou duas de 4 GB. Para ir a 16 GB, a primeira configuração pode aceitar outra peça de 8 GB, enquanto a segunda pode exigir duas substituições ou outra combinação prevista. Faça a conta do custo total com base no que de fato será aproveitado. Veja também se o fabricante especifica ordem de ocupação ou pares recomendados. Em algumas plataformas, duas capacidades parecidas em slots compatíveis podem mudar a operação dos canais. Confira o desenho do equipamento.
+
+## Confira geração, formato e capacidade antes de comparar marcas
+
+Módulos SODIMM são comuns em notebooks expansíveis, mas verifique o formato e a geração esperados. DDR4 e DDR5 usam módulos e conectores diferentes. Compare também a capacidade, a velocidade nominal suportada e os requisitos do fabricante sobre tipo de módulo. Uma memória para desktop pode carregar a mesma geração na embalagem, mas tem formato e dimensão diferentes. Na descrição de loja, procure a palavra SODIMM e o código de peça. Evite comprar só pelo título de um anúncio em que o tipo exibido não coincide com o rótulo da imagem. [Kingston, suporte de memória para notebooks](https://www.kingston.com/en/support/technical/products/desktop-notebook-memory)
+
+A velocidade que a memória anuncia representa a condição definida para seu padrão e módulo. O notebook pode configurá-la de acordo com seu controlador, BIOS e módulos presentes. Misturar uma peça mais rápida com uma já instalada normalmente requer uma condição comum suportada, mas a compatibilidade específica merece confirmar pela documentação. Tenha cuidado com anúncios que usam MHz para descrever uma taxa que a ficha técnica representa em MT/s. Para comprar, compare código, geração, padrão, capacidade e a taxa em que o sistema deve trabalhar conforme o fabricante.
+
+Confira os limites do notebook e do sistema, começando pelo mais restritivo no seu caso. A capacidade máxima que um processador pode gerenciar não garante a mesma capacidade na placa final, no firmware ou na configuração vendida. Uma documentação que só lista as versões oferecidas ao consumidor pode informar menos que uma lista de módulos validados. Se houver dúvida entre o máximo anunciado e a possibilidade de expansões maiores, use a orientação do fabricante ou um configurador de compatibilidade para a referência exata. Quando a confirmação permanece incompleta, calcule a compra pelas combinações documentadas.
+
+## Quando o Kingston ValueRAM de 8 GB faz sentido
+
+O Kingston ValueRAM KVR32S22S8/8 é uma opção para um notebook com slot expansível que aceite SODIMM DDR4 de 8 GB a 3200 MT/s dentro da configuração prevista. A Kingston especifica módulo de 260 pinos, 1,2 V, CL22 e organização 1Rx8, não ECC e sem buffer. Ele pode ser usado como exemplo de conferência de código e formato. Seu notebook precisa aceitar essas características e a capacidade por slot. Se a máquina usa DDR5, RAM soldada ou outra especificação, selecione conforme a ficha do aparelho. [Ficha do Kingston ValueRAM KVR32S22S8/8](https://www.kingston.com/datasheets/KVR32S22S8_8.pdf#page=1)
+
+![Kingston ValueRAM KVR32S22S8/8, 8 GB DDR4-3200 SODIMM](/images/produtos/kingston-kvr32s22s8-8-ddr4.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B07ZVHG9ZP?tag=nerdcaseiro-20" source="notebook-aceita-upgrade-memoria-ram" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/2uMnHxA" source="notebook-aceita-upgrade-memoria-ram" />
+
+Confira se a descrição, a foto ou a confirmação do vendedor mostram o mesmo código completo. Um anúncio pode mencionar uma variante parecida com final diferente que altera a organização ou a apresentação. Alguns varejistas mostram uma foto genérica de módulo, por isso o código e a confirmação do produto fornecido são importantes. Compare mídia, prazo e condições de troca conforme o valor. Se você tem uma peça de fábrica e deseja manter, procure a configuração recomendada para misturar módulos, incluindo se há orientação de capacidade equivalente ou uso de um kit.
+
+Antes de concluir que precisa de 8 GB a mais, observe o computador durante a atividade em que sentiu lentidão. Deixe as abas e programas que realmente usa abertos, e olhe memória em uso, processos, disco e processador. Se a RAM fica constantemente perto do limite e o sistema passa a recorrer mais ao disco, ampliar pode melhorar a alternância entre tarefas. Se o gargalo aparece com processador sobrecarregado ou armazenamento quase cheio, investigue também essa condição. Compare o computador antes e depois com a mesma rotina e tenha uma expectativa ligada ao que observou.
+
+## Prepare a instalação pelo manual de serviço
+
+Antes de abrir o notebook, procure as etapas autorizadas pelo fabricante, o tipo de tampa e a sequência de desligamento. Desligue completamente e desconecte o carregador. Siga a orientação sobre desabilitar ou desconectar a bateria interna quando prevista. Trabalhe em superfície firme e estática segura. Tenha a ferramenta certa e onde separar parafusos de tamanhos diferentes. Use os pontos de abertura do manual. Se o acesso exige retirar peças que você não consegue manipular com segurança, procure assistência. Uma troca compatível também depende de montar a tampa sem pressionar conectores ou cabos. [Crucial, guia de instalação de módulos](https://www.crucial.com/content/dam/crucial/dram-products/dram-family/documents/installation-guides/crucial-dram-install-guide-en.pdf#page=1)
+
+Leia o que a documentação diz sobre capa protetora, escudo ou acesso ao slot. Segure o módulo pelas bordas conforme as boas práticas do manual. Identifique a posição do recorte e confira o ângulo de inserção recomendado. Quando houver alavancas laterais, veja se assentam sem forçar. Se a peça encontra resistência incompatível com a instrução, pare e confirme formato, alinhamento e encaixe. Um módulo na posição errada pode não entrar com o perfil previsto. Depois feche o notebook conforme o procedimento, sem deixar componentes soltos pelo interior.
+
+Se retirou um módulo funcional, guarde na proteção apropriada com referência de onde estava. Ele ajuda a restaurar a configuração original se houver incompatibilidade. Antes de mexer, anote qual slot estava ocupado e que capacidade o computador reconhecia. Faça a mudança de modo que consiga voltar à situação inicial sem confundir parafusos ou posições. Se a máquina é de uma organização, consulte quem administra garantia e suporte. Em qualquer caso, um backup atualizado de arquivos importantes e acesso à conta deixam o retorno ao uso mais simples se surgir um problema de inicialização depois do procedimento.
+
+## Registre os dados antes de comparar ofertas
+
+Monte uma ficha curta do notebook. Coloque o código do modelo, a capacidade instalada, a parte soldada quando houver e o número de encaixes documentados. Na linha seguinte, escreva o formato, a geração e o limite por posição. Mantenha o endereço da ficha do fabricante perto dessas notas. Se você precisa consultar suporte, mande o código do modelo e a proposta de combinação, como manter um SODIMM de 8 GB e instalar outro de especificação compatível. Uma pergunta com modelo e composição definida ajuda a confirmar o encaixe sem depender apenas da memória total descrita no anúncio.
+
+Na hora de comparar preços, confira se a oferta informa uma unidade avulsa ou um conjunto. Um título com 16 GB pode se referir a duas peças de 8 GB, úteis em um notebook de dois slots compatíveis e inadequadas a uma intenção de preencher uma única posição com 16 GB. Faça o cálculo da capacidade física por soquete antes de olhar o valor final. Se a máquina tem apenas um slot, escolha a composição que corresponde ao tamanho permitido e à memória soldada. Saiba o que pode devolver ou reaproveitar se o módulo não for reconhecido.
+
+Depois da compra, confira as marcações ainda na embalagem de proteção apropriada. Compare a geração, o código da peça e a capacidade com a nota feita antes. Se encontrar divergência, consulte o vendedor antes de instalar. Esse passo é particularmente útil quando a capa do notebook exige desmontagem mais longa. Também evita misturar módulos de duas máquinas atendidas no mesmo dia. Se ao final tudo está certo, acrescente data e resultado ao registro. A próxima leitura mostrará em qual configuração a capacidade e a velocidade foram verificadas e qual módulo permaneceu no outro slot.
+
+## Verifique capacidade, estabilidade e configuração
+
+Na primeira inicialização, siga as instruções do fabricante para esperar o reconhecimento da memória. Alguns sistemas demoram mais após mudança. Verifique o total no firmware ou no Windows e compare com o esperado. Abra o Gerenciador de Tarefas na área de Memória e veja a velocidade reportada. Use aplicativos habituais para comparar a situação. Se o computador não reconhece o total, desligue novamente pelo procedimento adequado e consulte o manual antes de reencaixar. Quando previsto, mantenha o módulo original para comparar em uma configuração que já funcionava. [Kingston, orientações de diagnóstico](https://www.kingston.com/en/support/technical/products/desktop-notebook-memory)
+
+Se o total estiver correto, use a máquina com a mesma carga que motivou a troca durante um período representativo. Observe se abre abas sem interromper trabalho e se a transição entre aplicações fica mais estável. Um teste de memória apropriado pode ajudar a investigar travamentos após a instalação. Anote os sintomas e compare com a configuração original quando necessário. A presença do total esperado no painel é um bom começo. A estabilidade e o comportamento no trabalho confirmam se ambos os módulos operam de maneira adequada no conjunto.
+
+Se a taxa de operação ficou diferente, confira os limites do seu processador e placa, as características dos dois módulos e o que a documentação prevê em combinações. A indicação de velocidade configurada vem do firmware e pode aparecer em outra unidade na ferramenta. Verifique se a diferença é só a forma de exibir ou se é uma taxa de fato diferente. Se a plataforma opera na maior taxa comum documentada e está estável, julgue o resultado pela rotina que motivou o upgrade. Se há incompatibilidade, use as opções validadas de modelo, tamanho e geração.
+
+## Quatro exemplos para adaptar ao seu notebook
+
+Uma máquina com 8 GB soldados e slot livre documentado permite considerar um módulo adicional. Confirme qual geração o slot usa, se o máximo é por posição ou total e se a documentação recomenda uma capacidade específica. Some a memória soldada ao módulo escolhido para prever o que a máquina deve reconhecer. Confirme se aquele código de notebook foi o consultado e se a versão vendida realmente possui o encaixe. Quando você compra memória para mais de uma máquina parecida, anote os códigos de cada uma. Pequenas diferenças de geração podem alterar a compra.
+
+Uma máquina de dois slots que anuncia 8 GB totais exige saber como esses 8 GB estão divididos. Se usa dois módulos de 4 GB e o objetivo é 16 GB com duas peças iguais, o custo inclui a troca das duas. Se usa um módulo de 8 GB compatível, pode ser possível acrescentar outro. Quando o fabricante recomenda certas combinações, siga a configuração validada. Compare também o que vale reaproveitar. Uma memória que parece parecida na foto pode não servir em outro notebook da família. Mantenha as especificações associadas a cada peça.
+
+Uma máquina com LPDDR integrada e sem encaixe permite investigar a carga sem comprar RAM física. Abra a tarefa que ficou lenta e veja o que consome memória junto. Se o problema aparece com aplicativos em segundo plano, ajuste a rotina dentro das necessidades do trabalho. Se o limite da configuração prejudica uso frequente, compare o custo de outra máquina pelo desempenho medido e não só pela cifra de memória máxima anunciada. O fato de um programa oferecer uma informação de slot merece consultar a ficha do produto nessa situação. A melhor decisão usa o código real da máquina.
+
+Uma máquina DDR5 com slot livre pode parecer candidata ao exemplo Kingston pela capacidade e o formato de notebook. Veja a geração e o código de módulo aprovado antes. A compatibilidade física e elétrica depende dessa identificação. Evite tentar montar numa abertura diferente. Com as verificações feitas, registre o que foi confirmado pelo fabricante e o que o Windows mostrou após a instalação. Guarde o manual junto das informações do módulo. Isso poupa recompor a pesquisa quando o notebook passa para outra pessoa ou quando você planeja uma atualização adicional.
+
+## Perguntas frequentes
+
+### Slots usados no Gerenciador de Tarefas provam que posso expandir?
+
+Use o dado como pista. Confirme na documentação do código completo do notebook se o encaixe existe, é acessível e atende ao módulo.
+
+### Toda memória de notebook é SODIMM?
+
+Há modelos com SODIMM, memória soldada e outras configurações. Procure o formato previsto no manual do seu modelo.
+
+### Posso instalar um SODIMM DDR4 num notebook DDR5?
+
+Use a geração indicada. DDR4 e DDR5 têm requisitos e conectores diferentes.
+
+### O que significa memória soldada mais um slot?
+
+Uma parte vem integrada à placa. O slot permite instalar ou substituir um módulo compatível respeitando as capacidades documentadas.
+
+### Como verificar se a instalação funcionou?
+
+Confira o total no firmware e no Windows. Teste a estabilidade com a rotina que motivou a expansão e compare as informações com a capacidade esperada.

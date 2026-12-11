@@ -1,0 +1,141 @@
+---
+title: Como receber alertas de vazamento com um sensor Zigbee
+description: Configure um alerta de vazamento no Home Assistant com um sensor Zigbee. Escolha onde instalar, faça um teste e confirme o aviso no celular.
+pubDate: 2026-12-17T21:00:00.000Z
+category: automacao-residencial
+tags:
+  - Zigbee
+  - Home Assistant
+  - sensor de vazamento
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Detector de vazamento THIRDREALITY Zigbee com sirene, unidade
+    brand: THIRDREALITY
+    image: /images/produtos/thirdreality-sensor-vazamento-zigbee.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B09GYFN8VL?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/1gtxk4k
+faq:
+  - question: O sensor Zigbee precisa de Wi-Fi?
+    answer: Ele se comunica por Zigbee com um coordenador compatível. A rede do Home Assistant e o caminho até o telefone fazem parte da entrega de notificação.
+  - question: Como identificar a entidade correta?
+    answer: Localize o sensor binário de vazamento do dispositivo. Siga o teste do fabricante e veja qual entidade passa de seco para molhado.
+  - question: A sirene e a notificação são a mesma função?
+    answer: A sirene é local no aparelho. O aviso remoto é uma ação do Home Assistant entregue ao celular. Teste cada função com o aparelho instalado.
+  - question: Por que a notificação de teste chega, mas o sensor não dispara?
+    answer: Verifique a entidade do gatilho, o estado que representa umidade e se houve uma transição nova. Examine o histórico e o rastro da automação.
+  - question: Onde colocar o sensor sob a pia?
+    answer: Escolha uma superfície estável no caminho provável da água e confirme o funcionamento com a porta fechada e acesso fácil para trocar as pilhas.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Para receber um alerta de vazamento no celular, conecte o sensor Zigbee ao Home Assistant, confirme qual entidade muda de seco para molhado e crie uma automação de notificação ao detectar água. Faça o teste com o aplicativo fechado e depois repita com o sensor no lugar definitivo. Isso confirma o percurso todo, desde os contatos do sensor até a tela do telefone. O projeto começa por um único ponto onde uma gota chegaria cedo, como o piso dentro do gabinete da pia ou perto de uma conexão da máquina de lavar.
+
+O exemplo usa o detector de vazamento da THIRDREALITY com sirene no próprio aparelho. Em casa, a sirene pode chamar a atenção de quem está perto, e o aplicativo Companion do Home Assistant pode avisar o telefone configurado. Cada caminho merece um teste isolado. A comunicação do sensor via Zigbee, a execução da automação e a entrega do aviso ao telefone são etapas diferentes. Se o telefone recebe mensagens de teste, ainda falta confirmar que a automação usa a entidade certa e que o sensor alcança a rede sob a pia com a porta fechada.
+
+## Escolha um detector e confira o equipamento que você já tem
+
+O detector THIRDREALITY de primeira geração para vazamento e gotejamento tem sirene local de 120 dB, segundo o fabricante, e usa duas pilhas AAA. A documentação do fabricante cita integração via ZHA e Zigbee2MQTT. O catálogo do Zigbee2MQTT identifica o detector de primeira geração pelo código 3RWS18BZ. Confira modelo, quantidade e alimentação no anúncio, pois também aparecem kits com várias unidades e uma geração mais recente. Nos botões abaixo, a indicação é para a unidade avulsa com detecção de gotejamento. Se a ideia é começar pela pia, um detector permite testar alcance e posição antes de comprar outros. [THIRDREALITY](https://discuss.3reality.com/d/32-water-leak-sensor-faq) · [Zigbee2MQTT](https://www.zigbee2mqtt.io/devices/3RWS18BZ.html)
+
+![Detector de vazamento THIRDREALITY Zigbee com sirene, unidade](/images/produtos/thirdreality-sensor-vazamento-zigbee.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B09GYFN8VL?tag=nerdcaseiro-20" source="alerta-vazamento-sensor-zigbee-home-assistant" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/1gtxk4k" source="alerta-vazamento-sensor-zigbee-home-assistant" />
+
+Veja no Home Assistant se já existe Zigbee em funcionamento. Para ZHA, é preciso um coordenador suportado pela integração. Para Zigbee2MQTT, o coordenador trabalha com esse software, que integra os dispositivos ao Home Assistant por MQTT. Você pode conservar o caminho que já usa para lâmpadas ou sensores, desde que o modelo escolhido seja compatível. Se ainda precisa comprar coordenador, calcule essa peça separadamente e confira o que sua instalação aceita. Um servidor Home Assistant funcionando na rede e um telefone no Wi-Fi são, por si só, insuficientes para receber o sinal Zigbee do detector. [Zigbee no Home Assistant](https://www.home-assistant.io/connectivity/zigbee/)
+
+O aplicativo do fabricante tem um fluxo próprio em hubs THIRDREALITY. Aqui você vai parear com a rede que chega ao Home Assistant e configurar avisos pelo Companion. Decida isso antes de começar. Caso tenha pareado o sensor em outro hub para experimentá-lo, consulte as instruções para removê-lo da rede anterior e colocá-lo em pareamento para a rede escolhida. Depois de adicionar, confira no sistema o fabricante e o modelo detectados. Se há duas caixas visualmente parecidas na bancada, anote qual unidade acabou de entrar e teste apenas ela.
+
+## Coloque a notificação do celular para funcionar primeiro
+
+Abra o aplicativo oficial Companion no Android ou iPhone e confirme qual instância ele está usando. Se você tem uma segunda instalação para testes, vale checar o nome do servidor na tela do aplicativo antes de criar a automação. Permita notificações no sistema do telefone. O Home Assistant registra uma ação de notificação associada ao aparelho. No painel de ferramentas de desenvolvedor, procure a ação que traz o nome do seu telefone e envie um texto simples que você consiga reconhecer. Esse teste inicial pode ser feito mesmo antes de colocar pilhas no sensor. [Documentação do aplicativo Companion](https://companion.home-assistant.io/docs/notifications/notifications-basic/)
+
+Envie uma mensagem como “Teste de alerta da pia”. Bloqueie o telefone e repita o envio. Observe onde aparece a mensagem, se há som e como ela se comporta com os ajustes de concentração ou de economia do telefone. Quando há dois celulares habilitados, use um texto de teste diferente em cada um para saber a qual aparelho a ação corresponde. Se há um telefone antigo com nome parecido, abra o painel de dispositivos associados ao Companion para identificar o destino atual. Dê ao alvo um nome que você consiga distinguir quando voltar à instalação meses depois.
+
+Configure o conteúdo do futuro alerta conforme quem vai recebê-lo. “Água detectada sob a pia da cozinha” é mais fácil de interpretar que “Sensor Zigbee em estado ligado”. Se a casa tem cozinha e área de serviço com pias, indique o cômodo. Avalie o que aparece na tela bloqueada, em especial se o telefone é de uso compartilhado. Separe som e visibilidade de outras notificações do telefone usando as opções que o sistema oferece. O objetivo do teste é saber exatamente como o aviso aparece no uso cotidiano, com as permissões que a pessoa mantém.
+
+## Pareie, nomeie e encontre o estado de umidade
+
+Abra a função de acrescentar dispositivo na integração ZHA, ou habilite temporariamente a inclusão Zigbee no Zigbee2MQTT. Coloque pilhas conforme a polaridade e ponha o detector em modo de inclusão seguindo o manual da unidade. O fabricante descreve um indicador azul piscando durante o pareamento. Como as instruções oficiais de versões diferentes variam no tempo de pressionar o botão, siga o folheto recebido ou o manual correspondente ao código da sua unidade. Aguarde o reconhecimento, confirme os dados apresentados e encerre a inclusão de novos dispositivos depois de concluir. [Manual do detector THIRDREALITY](https://3reality.com/wp-content/uploads/2024/09/Water-Leak-Sensor_UM_2020925.66.pdf#page=4)
+
+Na tela do dispositivo, localize a entidade binária de vazamento ou umidade. No painel, a classe de umidade pode apresentar seco e molhado. No estado interno de uma entidade binária, em geral a transição relevante é para ligado. O nome e o identificador variam conforme a integração e os nomes escolhidos na sua casa. Veja diretamente no painel de ferramentas de desenvolvedor. Use o sensor de vazamento como gatilho. Informação de pilha, bateria fraca ou modo da sirene pertence a outros controles e pode ser útil mais tarde para manutenção. [Classes de sensor binário](https://www.home-assistant.io/integrations/binary_sensor/)
+
+Dê um nome ao dispositivo e à entidade que preserve o lugar instalado. “Vazamento pia cozinha” continua informativo após você comprar unidades iguais. Se o sensor foi nomeado na bancada como “Novo Zigbee”, renomeie antes de escolher o gatilho, para facilitar a seleção na lista. Identifique fisicamente a unidade com uma etiqueta discreta que evite cobrir entradas, contatos ou aberturas. A marca física permite confirmar se alguém recolocou o detector certo após limpar os armários ou trocar duas pilhas no mesmo dia.
+
+## Crie a automação e teste em etapas
+
+No editor de automações do Home Assistant, adicione um gatilho de estado, selecione a entidade binária de vazamento e configure o destino como o estado que representa água detectada. Na primeira configuração, deixe as condições vazias. Na ação, escolha o envio para o telefone confirmado no teste do Companion. Preencha título e mensagem com o cômodo, salve a automação com um nome reconhecível e confirme que está habilitada. Um gatilho por mudança de estado precisa ver a transição durante o teste. Se já mostra molhado antes de salvar, seque, espere a volta ao estado seco e faça nova detecção controlada. [Gatilhos de automação do Home Assistant](https://www.home-assistant.io/docs/automation/trigger/)
+
+Execute somente a ação pelo editor antes de usar água. O telefone deve receber o conteúdo que acabara de configurar. Esse teste exercita o envio e o texto. Para conferir o gatilho, use o procedimento de teste indicado pelo fabricante e observe o estado do dispositivo. Use pouca água numa superfície de teste e longe de eletricidade. Avise quem estiver perto, pois a sirene é forte. Termine verificando o aviso no telefone e o retorno ao estado seco após remover a água segundo o manual. Numa retentativa, espere o estado mudar para seco antes de repetir.
+
+Se o alerta chegou, abra a página da automação e consulte o rastro de execução. O rastro indica se a mudança partiu da entidade prevista e qual ação foi executada. Quando um teste falha, comece conferindo horários e estados no histórico. Se o detector ficou molhado no painel e o rastro sequer apareceu, veja se o gatilho escolheu a entidade e o destino corretos. Se o rastro apareceu mas o telefone ficou silencioso, verifique a ação de notificação e as permissões do aparelho. Se o painel ficou seco mesmo com água nos contatos conforme o teste, retome o sensor e a rede.
+
+Um segundo aviso de água contínua pode fazer sentido em uma casa que passa várias horas vazia. Faça primeiro a versão simples funcionar. Se criar um lembrete para o estado que permanece molhado, use uma cadência pensada para quem recebe e defina o que acontece ao voltar a seco. Evite que uma sucessão de mensagens atrapalhe achar a primeira localização. Um aviso de normalização também pode ajudar quem estiver fora, desde que o texto descreva o estado do sensor. “O sensor da pia voltou a seco” relata a leitura. A verificação da causa permanece a cargo de quem inspeciona a instalação.
+
+## Escolha a posição pela trajetória provável da água
+
+Sob a pia, olhe o sifão, a saída e as ligações de alimentação. Simule visualmente o caminho que uma gota faria até tocar o fundo do gabinete. Um tubo pode direcionar o gotejamento para a parte de trás, e a divisão do móvel pode impedir que a água atravesse para o lado onde o sensor está. Use uma superfície plana que deixe os contatos no ponto de detecção e mantenha o aparelho acessível para inspeção e pilhas. Guarde panos e produtos de limpeza de modo que eles não cubram o sensor nem absorvam toda a água antes de ela chegar a ele.
+
+Perto da lavadora, a vazão e o caminho variam conforme a origem. Água que sai da mangueira no piso pode seguir por uma inclinação atrás do aparelho. Veja onde é possível colocar o detector sem prensar o corpo do sensor nem dificultar tirar a máquina para manutenção. Deixe a posição acessível para o teste periódico. Deixe longe de tomadas, extensões e qualquer área onde seja arriscado molhar durante o teste. Se houver água perto de equipamentos energizados, mantenha distância e procure atendimento adequado antes de tocar na instalação.
+
+Num gabinete que você limpa com pano úmido, prefira um ponto fora da passagem habitual do pano e avise as pessoas da casa antes de mover o detector. Uma mudança de alguns centímetros pode tornar o sensor menos útil se ele passa para o lado de uma divisória. Ao deslocar para evitar avisos de limpeza, confirme novamente o caminho provável do vazamento. Você também pode manter visível uma etiqueta discreta no lugar de instalação. Ela ajuda a devolver o dispositivo ao ponto certo e registrar quando houve contato com água durante a limpeza.
+
+## Confirme cobertura com a porta fechada
+
+O teste perto do coordenador demonstra que o sensor entrou na rede. A posição permanente é a que precisa funcionar. Coloque no gabinete, feche a porta e repita a detecção controlada nas condições do manual. Móveis com metal, eletrodomésticos e paredes pesadas podem alterar o sinal. Uma leitura de qualidade de link pode ajudar a comparar dois pontos. A confirmação de que a entidade mudou, o rastro existe e a mensagem chegou no telefone vale mais para esse uso do que perseguir um número isolado de qualidade de sinal.
+
+Se no ponto final a mensagem some, faça a mesma verificação perto do coordenador e depois a meio caminho. Isso torna mais fácil distinguir alimentação, pareamento e alcance. Para melhorar a cobertura, veja se já há um dispositivo Zigbee roteador numa posição intermediária que fica sempre energizado. Confira na documentação do equipamento se ele tem essa função. Sensores alimentados a pilha normalmente se comportam como dispositivos finais. Quando mexer na rede ou na posição do coordenador, repita o teste de ponta a ponta antes de confiar na alteração. [Documentação ZHA](https://www.home-assistant.io/integrations/zha/)
+
+Teste também a diferença entre aviso local e aviso remoto. No telefone, use a conexão móvel em um teste para ver como a mensagem chega no modo em que você estaria na rua. Se o objetivo inclui abrir o painel da casa remotamente, considere esse um teste separado da entrega da notificação e siga a configuração de acesso que você já usa. Numa falha de internet ou de energia, o aplicativo pode ficar sem caminho para avisar. Verifique na documentação do aparelho a sirene local e teste esse comportamento em condições seguras, com quem estiver em casa avisado.
+
+## Confira o que acontece nas horas em que a casa fica vazia
+
+Escolha um período em que alguém possa observar o aparelho e outra pessoa possa ficar com o telefone fora do Wi-Fi da casa. Façam primeiro um teste de mensagem sem água para acertar hora e destinatário. Em seguida, façam o teste de detecção indicado pelo fabricante e anotem quando a entidade mudou no painel e quando o aviso apareceu. Uma anotação com os dois horários ajuda a distinguir um atraso de recebimento de uma automação inexistente. Se só chegou depois que abriram o aplicativo, revejam as permissões e o modo de entrega do telefone antes de depender dele num dia de viagem.
+
+Se a casa tem dois moradores que podem agir, testem cada destinatário de uma vez. Uma escolha simples é usar a mesma mensagem para os dois, com um texto que diga o cômodo e convide a confirmar quem está a caminho. No teste, uma pessoa pode silenciar o aparelho para verificar se o outro destinatário continua avisado. Se houver alguém por perto, combinem como ela vai identificar o registro de água ou contatar o responsável pelo imóvel. O sensor indica que encontrou água em um ponto. A inspeção local ajuda a saber se há um vazamento novo e se a situação é urgente.
+
+Registre também o cenário de queda de energia do servidor. Não é preciso simular desligamento se a casa depende da máquina para outros serviços. Veja onde estão alimentados o coordenador, o servidor e o roteador e quais deles poderiam continuar ligados. Marque no seu plano de teste o que foi efetivamente observado. A sirene do detector, quando alimentada pelas pilhas e em modo compatível com seu funcionamento, oferece um aviso em casa. A entrega ao celular tem requisitos adicionais de rede e pode mudar se houver interrupção externamente.
+
+## Verifique o comportamento quando o sensor volta a ficar disponível
+
+Separe um cenário para depois de manutenção da rede ou troca de pilhas. A entidade pode passar por um estado indisponível antes de retornar. Confira no histórico como aparece e se em seguida ela informa seco ou molhado. Se sua regra dispara só de seco para molhado, ela pode ignorar um evento no qual a primeira informação válida após a recuperação já é molhado. Um gatilho com destino molhado inclui essa transição, mas também pode avisar de novo quando o sistema recupera um detector que já estava molhado antes. Escolha conforme a utilidade de receber um segundo aviso ao recuperar o dispositivo e teste os casos que tem como reproduzir.
+
+Celular, relógio e tablet podem mostrar o mesmo aviso com atrasos diferentes. Teste no aparelho que a pessoa realmente consulta quando está longe. Veja se a mensagem antiga continua na tela durante um novo evento e inclua o horário no conteúdo se o aplicativo já não o deixa fácil de encontrar. Guarde essas observações junto da automação. Quando alterar o texto, confirme de novo a entrega e o destinatário.
+
+## Mantenha o sistema fácil de conferir
+
+Registre o local de cada sensor e a data do último teste. Use uma lista simples no aplicativo de sua preferência ou uma etiqueta nos armários. Controle também quando trocou as pilhas e se a entidade de bateria aparece. Um valor de bateria muda conforme o aparelho reporta a informação e a integração recebe essa atualização. Se perceber uma leitura antiga ou estado indisponível, faça um teste controlado e veja se o evento chega ao painel. Confira o tipo de pilha e evite decidir só pelo restante estimado mostrado numa leitura antiga.
+
+Se o telefone for trocado, o alvo da notificação pode mudar. Abra as ações disponíveis após configurar o Companion no aparelho novo, envie um texto de teste e atualize cada automação que usava o aparelho anterior. Se há outro morador cadastrado, faça o teste com ele também. Combine quem verifica o cômodo quando o alerta chega. Identificar o registro de água acessível, saber quem chamar e manter um contato de manutenção pode encurtar o tempo entre receber a mensagem e tomar a medida adequada.
+
+O histórico ajuda a lidar com alarmes que parecem vir do nada. Veja quando o evento apareceu e se ali houve limpeza, infiltração, condensação ou respingo. Espere reconhecer a situação antes de concluir que o sensor está errado. Inspecione contatos e corpo conforme orienta o manual, e confirme se a unidade voltou seca ao lugar. Se os alertas se repetem na mesma hora, observe o que a casa faz naquele período, como uso de um aparelho ou limpeza do móvel. Isso é mais informativo que desligar uma parte da automação sem saber o que está acionando.
+
+Se quiser ampliar, comece pelo ponto adicional onde existe um caminho claro para a água chegar ao detector. Duplique a lógica usando o novo dispositivo e escreva uma mensagem distinta. Teste primeiro a unidade nova e depois revalide a anterior quando você fizer alterações na rede Zigbee. Você terá uma instalação fácil de verificar se cada lugar aparece com nome próprio, o telefone recebe um aviso legível e a sirene funciona conforme as instruções daquele detector. Guarde a data desse teste junto da lista de sensores.
+
+## Perguntas frequentes
+
+### O sensor Zigbee precisa de Wi-Fi?
+
+Ele se comunica por Zigbee com um coordenador compatível. A rede do Home Assistant e o caminho até o telefone fazem parte da entrega de notificação.
+
+### Como identificar a entidade correta?
+
+Localize o sensor binário de vazamento do dispositivo. Siga o teste do fabricante e veja qual entidade passa de seco para molhado.
+
+### A sirene e a notificação são a mesma função?
+
+A sirene é local no aparelho. O aviso remoto é uma ação do Home Assistant entregue ao celular. Teste cada função com o aparelho instalado.
+
+### Por que a notificação de teste chega, mas o sensor não dispara?
+
+Verifique a entidade do gatilho, o estado que representa umidade e se houve uma transição nova. Examine o histórico e o rastro da automação.
+
+### Onde colocar o sensor sob a pia?
+
+Escolha uma superfície estável no caminho provável da água e confirme o funcionamento com a porta fechada e acesso fácil para trocar as pilhas.

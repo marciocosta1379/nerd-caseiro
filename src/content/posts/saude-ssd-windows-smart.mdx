@@ -1,0 +1,141 @@
+---
+title: Como conferir a saúde de um SSD no Windows pelos dados SMART
+description: Aprenda a consultar a saúde de um SSD no Windows. Veja quais dados SMART indicam desgaste, o que varia por modelo e quando revisar o backup.
+pubDate: 2026-12-18T21:00:00.000Z
+category: guias
+tags:
+  - SSD
+  - Windows
+  - SMART
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Kingston NV3 1 TB, SSD M.2 2280 NVMe PCIe 4.0
+    brand: Kingston
+    image: /images/produtos/kingston-nv3-1tb.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0DBR3DZWG?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/2JdqvY9
+faq:
+  - question: Consigo ver SMART no próprio Windows?
+    answer: Em NVMe compatível, consulte as propriedades do disco em Discos e volumes. Outros modelos ou conexões podem exigir o utilitário da marca ou um leitor como o CrystalDiskInfo.
+  - question: Por que meu SSD USB não mostra a porcentagem de saúde?
+    answer: A ponte USB pode expor arquivos e deixar indisponíveis alguns comandos de diagnóstico. Compare o suporte do case e do aplicativo.
+  - question: Espaço livre alto indica saúde alta?
+    answer: Espaço livre indica quanto do volume sobra para arquivos. A saúde vem de indicadores como desgaste, reserva e erros reportados pelo controlador.
+  - question: O que fazer se aparecer um alerta crítico?
+    answer: Identifique o disco, preserve arquivos importantes em destino independente se for seguro e avalie a substituição ou recuperação especializada conforme o caso.
+  - question: Quando o Kingston NV3 de 1 TB é compatível?
+    answer: Quando o equipamento aceita um SSD M.2 2280 NVMe no slot que será usado e oferece o encaixe e a fixação necessários.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Para conferir a saúde do SSD no Windows, comece por identificar o disco físico que quer verificar. Em um NVMe interno compatível, abra Configurações, Sistema, Armazenamento, Configurações avançadas de armazenamento e Discos e volumes. Nas propriedades do disco, veja se o Windows exibe integridade, temperatura ou um aviso crítico. Para ler mais campos SMART, use uma ferramenta compatível com a unidade, como o utilitário do fabricante ou o CrystalDiskInfo. Anote o modelo, a temperatura, a estimativa de vida útil e os erros de mídia disponíveis. Se houver aviso crítico ou erros de leitura em arquivos importantes, preserve os dados antes de fazer testes que submetem a unidade a mais trabalho.
+
+SMART é a sigla usada para a tecnologia de acompanhamento que permite ler indicadores publicados pelo próprio dispositivo. Esses indicadores ajudam a perceber desgaste, temperatura e falhas detectadas. Os nomes e a interpretação mudam entre SATA e NVMe, entre fabricantes e entre as interfaces que dão acesso ao disco. O que você procura é uma combinação entre sinais de risco, sintomas percebidos e mudança ao longo do tempo. Um programa pode mostrar uma porcentagem saudável, enquanto o computador ainda sofre com mal contato, controlador ou problemas que aquele percentual mede de forma indireta. Compare as evidências com o comportamento observado.
+
+## Identifique fisicamente o SSD e sua interface
+
+No Gerenciador de Tarefas, abra a aba Desempenho e observe os discos listados. O modelo costuma ficar visível ao selecionar a unidade. Em Discos e volumes, compare o nome e tamanho com o que aparece na ferramenta SMART. Um computador pode ter um NVMe interno para o Windows, um SATA antigo para arquivos e um SSD USB ligado na hora do teste. A letra C identifica um volume. Um disco físico pode ter mais de um volume ou partição. Confira o modelo e a capacidade de cada disco e use o número de série, quando necessário, para distinguir unidades idênticas.
+
+Se você procura o SSD que apresentou problema, confirme primeiro o volume e o disco correspondente. Um jogo instalado em D pode estar numa partição do mesmo SSD do Windows, ou em outro disco de modelo parecido. O painel de gerenciamento de discos ajuda a enxergar essa relação. Use as telas para consultar informações, sem inicializar, formatar ou alterar partições. Se o Windows pedir inicialização para uma unidade que você esperava encontrar pronta e com dados, cancele a operação e confirme o que foi detectado. A prioridade é localizar os dados e preservar o que ainda pode ser lido.
+
+Anote se a conexão é SATA, NVMe ou USB. M.2 descreve um formato de placa e conectores, com diferentes interfaces e comprimentos conforme o equipamento. Um SSD M.2 SATA e um M.2 NVMe podem precisar de suportes diferentes. Um case USB pode mostrar o SSD ao Windows para gravação e leitura de arquivos, mas repassar só parte das informações de saúde ao aplicativo. Guarde o código da unidade e o modelo do case se você pretende comparar com outra leitura. A ficha do notebook ou placa-mãe ajuda a distinguir os slots e as interfaces que de fato aceita.
+
+## Comece com as propriedades de armazenamento do Windows
+
+Caso haja uma notificação sobre o dispositivo, abra a mensagem e veja qual unidade originou o aviso. Você também pode seguir o caminho em Configurações até Discos e volumes. Na tela de propriedades do disco físico, procure os dados de integridade. Em unidades NVMe compatíveis, o Windows pode mostrar estimativa de vida restante, reserva disponível e temperatura. O suporte da Microsoft descreve essa função de aviso como monitoramento de NVMe. Um SATA ou unidade externa pode exigir software próprio e aparecer sem esses detalhes na tela do Windows. [Suporte da Microsoft, aviso crítico de armazenamento](https://support.microsoft.com/en-gb/windows/experience/storage-filemanagement/what-to-do-about-a-critical-warning-for-a-storage-device)
+
+Leia a mensagem inteira se o painel apontar problema. A descrição pode indicar reserva baixa, confiabilidade degradada ou operação de leitura apenas. Se há algum desses avisos, priorize arquivos importantes e a possibilidade de substituir a unidade. Em uma máquina usada para trabalho, confira primeiro a cópia de arquivos recentes que poderiam faltar em uma sincronização antiga. Se o aviso chegou depois de instalar outro dispositivo, confira o nome do disco citado antes de desligar ou trocar a unidade errada. A própria tela de armazenamento ajuda a conectar a mensagem com o dispositivo correto.
+
+Um painel geral de integridade do Windows pode mostrar falta de espaço ou outras condições do sistema. A tela de propriedades de um disco fornece a observação de armazenamento daquele dispositivo. Use a interface adequada à pergunta que você tem. Se a unidade está lenta e faltam gigabytes, confira o espaço disponível. Se o Windows sinaliza desgaste ou confiabilidade, consulte o disco e seus indicadores. Dois dados do mesmo computador podem apontar trabalhos diferentes. Uma pasta de arquivos grandes ocupa espaço sem significar, por si só, que o SSD entrou numa condição física de falha.
+
+## Leia o CrystalDiskInfo ou o utilitário da marca
+
+O CrystalDiskInfo é uma ferramenta de consulta a indicadores de HDD e SSD, com suporte a parte dos dispositivos NVMe, USB e RAID. Use o site oficial para consultar a edição adequada e baixar a ferramenta. Confira o nome do programa ao abrir, pois o mesmo projeto também oferece o CrystalDiskMark, voltado a desempenho. Na tela de saúde, selecione o disco que você identificou, confira modelo e capacidade e veja quais atributos aparecem. Antes de interpretar o valor da primeira unidade que abriu, verifique se é o SSD que você pretendia medir. [Crystal Dew World, software e downloads](https://crystalmark.info/en/software/)
+
+O utilitário oficial do fabricante pode trazer definições próprias do percentual de desgaste, das condições de garantia e de certas ações de manutenção. Use o manual do modelo para saber quais campos têm relevância. Uma ferramenta pode mostrar um relatório mais detalhado se o SSD está direto no barramento para o qual foi projetado. Em um drive de notebook, veja se a peça foi fornecida como modelo específico do fabricante do computador, que pode ter ferramentas e firmware próprios. Antes de considerar qualquer atualização, preserve os dados e confira instruções exatas para a revisão instalada.
+
+A ferramenta da Microsoft para contadores de confiabilidade é outra fonte para determinados dispositivos e drivers. No PowerShell, uma consulta com Get-PhysicalDisk e Get-StorageReliabilityCounter pode expor temperatura, desgaste, horas ligadas e contadores de erros disponíveis. Esses campos dependem da pilha de armazenamento e do suporte do disco. Se você pretende guardar um registro, copie a saída com o identificador correto e mantenha a data. A ausência de uma coluna preenchida informa que o caminho de consulta pode não devolvê-la. Um utilitário que fala com o dispositivo de forma diferente pode mostrar mais dados. [Microsoft Learn, Get-StorageReliabilityCounter](https://learn.microsoft.com/en-us/powershell/module/storage/get-storagereliabilitycounter)
+
+## O que observar em um SSD NVMe
+
+Comece pelo campo Critical Warning, que reúne condições de alerta definidas pelo padrão NVMe. Observe se o dispositivo apresenta algum aviso de temperatura, deterioração de confiabilidade, redução da reserva abaixo do limite ou estado somente leitura. Um valor que indica falha merece contextualização na documentação e prioridade para os arquivos. A forma de exibição do alerta pode variar de mensagem em texto a código. Se o programa apenas mostra um valor bruto, confira como ele o traduz antes de interpretar. O registro de saúde NVMe contém esses dados junto de outros contadores úteis. [Microsoft Learn, registro de integridade NVMe](https://learn.microsoft.com/en-us/windows/win32/api/nvme/ns-nvme-nvme_health_info_log)
+
+Em seguida, observe Percentage Used e Available Spare. O primeiro é uma estimativa do desgaste acumulado segundo o dispositivo. Quando outro painel fala em estimativa restante, a direção pode estar invertida em relação a Percentage Used. A reserva disponível trata da capacidade sobressalente informada pelo firmware, comparada com seu limite. Espaço livre no volume é a capacidade que o Windows ainda pode usar para arquivos. Como os três números respondem a perguntas diferentes, use o nome completo de cada um na sua anotação.
+
+Veja também Media and Data Integrity Errors, às vezes traduzido como erros de mídia ou de integridade dos dados. Ele contabiliza determinados erros de integridade irrecuperáveis detectados pelo controlador. Compare novas leituras com as anteriores e coloque em primeiro lugar sintomas de cópia incorreta ou arquivos que deixaram de abrir. O contador de entradas no registro de erro tem definição diferente e pode reunir eventos de natureza distinta. Se o aplicativo publica ambos, escreva o nome completo junto do valor e peça orientação pelo modelo se precisar entender um erro recorrente.
+
+Temperatura composta oferece uma referência para comparar as leituras da mesma unidade sob condições semelhantes. Anote se o computador estava ocioso, iniciando uma cópia grande ou dentro de um gabinete com outras peças produzindo calor. Consulte a especificação térmica do seu SSD e do equipamento. Uma coleta feita logo depois de acordar do repouso pode diferir da coleta ao fim de uma exportação de vídeo. Se o controlador sinaliza limite térmico, confirme o que estava acontecendo no momento e revise a instalação conforme as instruções do fabricante.
+
+## O que muda na leitura de um SSD SATA
+
+Em SATA, muitos atributos SMART usam identificadores e fatores definidos pelo fabricante. Um utilitário pode mostrar valor atual, pior valor observado, limite e campo bruto. Um número bruto de um modelo não deve ser comparado diretamente com outro modelo só porque a coluna tem nome parecido. Consulte a ficha da linha, especialmente para totais de dados gravados e desgaste. Algumas ferramentas exibem o bruto em hexadecimal, outras em decimal. Se vai levar a leitura à assistência, preserve uma captura com título das colunas, modelo e versão do firmware, e oculte o número de série em conteúdo público.
+
+Erros de interface merecem olhar para a conexão. Quando a documentação do modelo identifica um contador de erro de comunicação SATA, o aumento pode ajudar a investigar cabo, conector ou caminho até a controladora. Um contador de mídia e um de interface representam lugares distintos de detecção. Em um desktop, confirme com o manual como verificar a conexão com o computador desligado e desconectado da energia. Se os dados são importantes e já aparecem erros de leitura ou a unidade some, preserve o que puder antes de mover hardware ou iniciar testes da conexão.
+
+Em um SSD USB, veja se o aplicativo conseguiu identificar o modelo interno em vez de mostrar apenas o nome comercial da ponte USB. O comportamento varia entre sistemas de arquivos, cases e controladoras. Para verificar, compare a documentação do aplicativo e do adaptador. O projeto CrystalDiskInfo mantém uma página sobre leitura de unidades externas. Em RAID, o controlador também pode intermediar o acesso. Use a ferramenta recomendada pela placa ou pelo fornecedor e, em um equipamento que não é seu, consulte quem mantém o sistema antes de desconectar qualquer coisa. [Crystal Dew World, leitura de unidades externas](https://crystalmark.info/en/software/crystaldiskinfo/crystaldiskinfo-external-drives/)
+
+## Separe sintomas de desempenho de sinais de risco para os arquivos
+
+Uma cópia longa pode ficar mais lenta conforme muda o tipo de arquivo, o cache enche ou cresce a temperatura. Um carregamento de jogo também depende de processador, memória e do software. Para investigar lentidão com a unidade ainda legível e estável, comece por observar se ela acontece num arquivo, num volume ou em todas as atividades. Veja o espaço disponível e as tarefas concorrentes no Gerenciador de Tarefas. Se o SSD está em um case USB, anote também a porta e o cabo em uso, já que mudam o caminho de dados e as velocidades possíveis.
+
+Se o SSD some, o Windows congela quando tenta ler dados ou uma cópia encontra erros, aja a partir do valor daqueles arquivos e do que está replicado. Faça primeiro a cópia dos dados insubstituíveis para um local independente quando a unidade está acessível. Confira se alguns arquivos abrem na cópia. Evite um teste de desempenho que grave muitos dados numa unidade com sinal crítico. Para uma falha importante com dados sem backup, reduza tentativas repetidas e procure suporte especializado. A qualidade do próximo passo depende de saber o que existe salvo, antes de gastar horas repetindo leitura pesada.
+
+Um bom registro inclui data, modelo, controlador ou conexão, atividade na hora da leitura e sintomas. Em um SSD de trabalho, isso ajuda a reconhecer uma mudança desde o mês anterior. Um registro simples de dois momentos pode revelar que a temperatura subiu depois de reorganizar o gabinete, ou que erros começaram a crescer após uma queda. Se os números permanecem parecidos e o problema aparece só no login, investigue também a carga do Windows. Uma observação conjunta tem valor justamente por permitir pensar em causas de armazenamento e de sistema sem escolher uma às cegas.
+
+## Interprete dois exemplos antes de decidir o que fazer
+
+Imagine que você abriu o painel por causa de travamentos em um projeto de vídeo. O disco mostra um desgaste compatível com sua idade e nenhum aviso crítico, mas a temperatura registrada no fim da exportação passa muito acima da observada com a máquina ociosa. O próximo dado útil é a especificação térmica do modelo, junto com a configuração do gabinete ou notebook. Observe se o problema coincide com outras tarefas, se há ventilação prevista para aquele slot e se o desempenho recupera após resfriar. Guarde a leitura antes de mudar qualquer peça para ter uma comparação no mesmo uso.
+
+Em outra máquina, um NVMe começou a desaparecer, volta no reinício e registra erros de integridade que aumentam. A porcentagem de vida restante pode continuar alta. Nesse cenário, o padrão de falha e a evolução dos erros merecem atenção imediata. Confirme quais arquivos ainda estão acessíveis e o que existe em outro local. Se precisar trocar, use o modelo e a interface anotados para planejar o destino da cópia e a peça de reposição. A porcentagem de desgaste responde a uma pergunta de uso acumulado, enquanto o desaparecimento e os erros afetam o acesso de agora.
+
+Se só faltar uma leitura, compare a unidade no mesmo barramento e com a ferramenta recomendada antes de concluir. Por exemplo, um case pode exibir temperatura e omitir erros de mídia. Anote o que apareceu e em que conexão, e preserve essa informação junto da data.
+
+## Quando vale trocar e onde entra o Kingston NV3 de 1 TB
+
+Se o disco que tem alerta precisa ser substituído e seu computador aceita SSD M.2 2280 NVMe, o Kingston NV3 de 1 TB, código SNV3S/1000G, é uma opção de reposição. Ele é NVMe PCIe 4.0. Confirme o formato físico de 22 por 80 mm, a interface suportada no slot, a posição de fixação e a capacidade desejada. A ficha da Kingston indica 320 TBW de resistência nominal para a variante de 1 TB. Esse número faz parte da especificação da unidade. Ao planejar a substituição, compare espaço, compatibilidade e o uso que você dará ao disco. [Kingston, ficha brasileira da linha NV3](https://www.kingston.com/datasheets/SNV3S_br.pdf#page=2)
+
+![Kingston NV3 1 TB, SSD M.2 2280 NVMe PCIe 4.0](/images/produtos/kingston-nv3-1tb.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B0DBR3DZWG?tag=nerdcaseiro-20" source="saude-ssd-windows-smart" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/2JdqvY9" source="saude-ssd-windows-smart" />
+
+Veja no anúncio se aparece a referência completa de 1 TB. A mesma linha inclui outras capacidades e há variantes físicas que podem exigir uma compra diferente. Para um notebook, confirme no manual qual slot vai receber o SSD e se há espaço ou dissipador específico. Se a máquina usa SATA de 2,5 polegadas ou M.2 SATA, procure a interface compatível no manual antes de fechar o pedido. Quando você troca a unidade do Windows, planeje como preservar arquivos, chave de recuperação de criptografia quando aplicável e acesso à conta antes de remover o disco antigo.
+
+Um disco de reposição serve para voltar a trabalhar com segurança após a cópia. Ele também dá liberdade para planejar uma reinstalação limpa ou restaurar uma imagem conhecida. Se considera clonagem, avalie o estado do SSD de origem e preserve antes os arquivos de maior valor em outro local. Uma clonagem percorre bastante informação e pode encontrar erros em uma unidade instável. Se você já tem backups íntegros, restauração ou instalação com os arquivos guardados pode evitar insistir na leitura de partes problemáticas. Observe a documentação do computador para instalação e inicialização.
+
+## Faça uma comparação que você consiga repetir
+
+Depois de confirmar o modelo, guarde uma leitura inicial de saúde com um horário, a ferramenta utilizada e alguns campos que consegue interpretar. Para um NVMe, mantenha alerta crítico, percentual usado, reserva, erros de integridade e temperatura na mesma nota. Para SATA, use os indicadores recomendados pelo fabricante. Quando repetir, tente obter os dados com a mesma ferramenta e durante condições de uso parecidas. Se mudou o adaptador, o sistema ou o utilitário, registre essa mudança. Assim, uma coluna que desaparece não parece uma alteração misteriosa de um dia para outro.
+
+Uma comparação fica mais útil se você preparar três pequenas notas. A primeira descreve o que aconteceu no computador, como uma cópia travando no mesmo arquivo. A segunda registra o que a unidade reportou no mesmo período. A terceira informa o que você já fez e o que conseguiu preservar. Se precisar levar a máquina para diagnóstico, essas informações ajudam a explicar a sequência sem compartilhar mais dados do que o necessário. Também deixam claro se o aviso aconteceu apenas no USB ou se a leitura direta mostrou a mesma condição.
+
+Se o Windows ou o utilitário indicam saúde adequada e o problema continua, repita a observação junto com o sintoma em vez de interpretar uma única captura como conclusão. Conexão, aplicativo, driver e temperatura podem explicar diferenças que o relatório de desgaste sozinho não mostra. Se a leitura aponta aviso consistente ou aumento de erros, proteja os dados e avalie a troca com a identificação do disco em mãos. A escolha se torna objetiva quando você sabe qual unidade está afetada, quais arquivos já têm cópia e qual interface sua máquina aceita.
+
+## Perguntas frequentes
+
+### Consigo ver SMART no próprio Windows?
+
+Em NVMe compatível, consulte as propriedades do disco em Discos e volumes. Outros modelos ou conexões podem exigir o utilitário da marca ou um leitor como o CrystalDiskInfo.
+
+### Por que meu SSD USB não mostra a porcentagem de saúde?
+
+A ponte USB pode expor arquivos e deixar indisponíveis alguns comandos de diagnóstico. Compare o suporte do case e do aplicativo.
+
+### Espaço livre alto indica saúde alta?
+
+Espaço livre indica quanto do volume sobra para arquivos. A saúde vem de indicadores como desgaste, reserva e erros reportados pelo controlador.
+
+### O que fazer se aparecer um alerta crítico?
+
+Identifique o disco, preserve arquivos importantes em destino independente se for seguro e avalie a substituição ou recuperação especializada conforme o caso.
+
+### Quando o Kingston NV3 de 1 TB é compatível?
+
+Quando o equipamento aceita um SSD M.2 2280 NVMe no slot que será usado e oferece o encaixe e a fixação necessários.

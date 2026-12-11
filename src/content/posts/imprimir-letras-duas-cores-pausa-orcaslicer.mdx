@@ -1,0 +1,153 @@
+---
+title: Como imprimir letras de duas cores com pausa no OrcaSlicer
+description: Aprenda a imprimir letras em duas cores com uma pausa no OrcaSlicer. Veja como escolher a camada, trocar o filamento e conferir a prévia da peça.
+pubDate: 2026-12-19T21:00:00.000Z
+category: impressao-3d
+tags:
+  - OrcaSlicer
+  - pausa de impressão
+  - PLA
+author: Márcio Costa
+draft: true
+featured: false
+products:
+  - name: Voolt3D Filamento PLA Preto 1 kg 1,75 mm Nacional
+    brand: Voolt3D
+    image: /images/produtos/voolt3d-pla-preto.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B0B6W9XP4J?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/2YrTcdb
+  - name: Voolt3D Filamento PLA Laranja 1kg 1,75mm
+    brand: Voolt3D
+    image: /images/produtos/voolt3d-pla-laranja.webp
+    stores:
+      - store: amazon
+        url: https://www.amazon.com.br/dp/B09HMYPXWM?tag=nerdcaseiro-20
+      - store: mercadolivre
+        url: https://meli.la/2PS4Lap
+faq:
+  - question: Dá para fazer letras de duas cores sem sistema automático de filamento?
+    answer: Sim, quando a troca pode ocorrer por altura. Faça uma base plana e letras em relevo que comecem depois do ponto de pausa.
+  - question: Em qual camada devo adicionar a pausa?
+    answer: Identifique na prévia a primeira camada que deve sair na nova cor. Confirme no arquivo ou num cartão de teste que a pausa ocorre antes de essa parte ser impressa.
+  - question: Posso usar M600 em toda impressora?
+    answer: O suporte depende do firmware e da configuração. Verifique a rotina de pausa e troca indicada para o seu modelo e teste numa peça pequena.
+  - question: Como evitar manchas da primeira cor?
+    answer: Durante a troca, purgue de acordo com o manual até a nova cor sair uniforme. Acompanhe a primeira linha após a retomada.
+  - question: É possível usar duas cores na mesma camada com uma só pausa?
+    answer: Uma pausa global troca o filamento para todas as trajetórias seguintes. Distribuir cores em regiões da mesma altura exige outro fluxo e pode demandar trocas adicionais.
+---
+
+import AffiliateButton from '../../components/AffiliateButton.astro';
+
+Para imprimir letras de duas cores no OrcaSlicer com um único bico, modele a base de modo que ela termine antes de começar a altura do texto em relevo. Fatie o modelo, descubra na prévia a primeira camada que contém só a parte elevada e programe uma pausa antes de a máquina imprimi-la. Na pausa, troque o filamento pelo procedimento apropriado da impressora, purgue até a cor sair limpa e retome. Faça um cartão pequeno de teste antes de imprimir a placa inteira. Assim você confirma a camada, o comportamento da pausa e o contraste sem gastar uma peça grande.
+
+O método funciona para trocar a cor por altura. A partir do ponto de troca, o bico passa a usar a segunda cor em tudo que imprime. Se o desenho precisa ter fundo e texto em lados diferentes da mesma camada, você está diante de um problema de troca por regiões. Para a pausa única funcionar como planejado, a parte da base com a primeira cor precisa acabar em toda a área abaixo da segunda. Uma placa de identificação com o texto em relevo é um bom primeiro projeto, porque deixa a fronteira das cores fácil de localizar na prévia.
+
+## Desenhe uma base que termine antes das letras
+
+Imagine uma placa retangular com uma palavra elevada na face que fica voltada para cima. A primeira cor constrói a base e a segunda aparece acima. Na hora de modelar, dê uma altura consistente à superfície da base. Se acrescentar moldura elevada, ela vai receber a segunda cor sempre que estiver acima da mesma transição, mesmo se na imagem idealizada você pensou nela com a primeira cor. Decida se quer a moldura na cor das letras ou nivelada com o fundo. Faça a mesma conferência para símbolos, logotipos próprios e cantos arredondados que se estendam acima do plano.
+
+Para um primeiro teste, use altura de camada fixa, como 0,20 mm, se esse perfil for apropriado para seu bico e material. Você pode desenhar, por exemplo, base de 2 mm e letras com mais 0,8 mm acima dela. Os números são um ponto de partida para visualizar o caso. A camada inicial e particularidades do perfil podem mudar como o fatiador organiza as superfícies. Use a prévia para decidir a camada real de transição. Se quer imprimir a versão final com altura adaptativa, fatie nessa configuração e procure a transição de novo.
+
+Pense na palavra à escala do objeto. Um texto que parece grande no zoom da tela pode ter traços finos demais para o bico e as configurações escolhidas. Procure letras abertas, com espaços internos que o fatiador representa e linhas que aparecem completas na prévia. Textos como um nome simples ou número de gaveta são boas amostras. Use a fonte e a altura da peça final para que o teste informe sobre o desenho. Por exemplo, uma amostra com as letras A, R e O pode mostrar como ficam cantos estreitos e áreas fechadas dentro dos caracteres.
+
+Para exportar, confira se a base e o texto se unem na região planejada e se o modelo tem uma geometria que seu fluxo de trabalho fatie adequadamente. Veja se o texto elevado realmente começa em contato com a base. Uma região suspensa ou um vazio inesperado pode aparecer como ilha na prévia. O teste que você quer é uma primeira camada de texto apoiada no fundo. Se o texto é gravado para dentro em vez de elevado, uma troca global por altura muda outras regiões ao mesmo tempo. Ajuste o desenho antes de programar a pausa para obter a divisão desejada.
+
+## Localize a troca na prévia do OrcaSlicer
+
+Selecione o perfil da sua impressora, bico e material. Fatie e abra a aba de prévia. Use o controle vertical de camadas para subir pelo modelo até a região superior da base. Observe a última camada em que a área do fundo está presente. Avance uma camada de cada vez até ver somente o que deve receber a segunda cor. Se houver moldura ou superfície da base aparecendo junto do texto, revise a geometria e a altura de troca. A visualização por tipo de linha ajuda a reconhecer o contorno e o preenchimento da base enquanto você navega. [Documentação OrcaSlicer, configurações de máquina](https://github.com/orcaslicer/orcaslicer/wiki/printer_machine_gcode)
+
+Use o comando de adicionar pausa no controle de camadas disponível no seu perfil e na sua versão. Abra o menu contextual do seletor na altura escolhida ou use o sinal de adição que a interface apresentar. Depois, fatie ou atualize conforme solicitado e confira o marcador. Compare a última camada do fundo com a primeira que deve sair na segunda cor. O que interessa é a ordem que o arquivo envia à impressora. A posição visual do marcador e a numeração podem variar conforme a versão e o ponto em que o fatiador executa o evento.
+
+Se você tiver familiaridade com o arquivo exportado, consulte em modo de leitura a região ao redor da transição. Identifique se o comando de pausa aparece entre as trajetórias da base e o começo das letras. Fique atento à altura ou à identificação da camada nos comentários e ao movimento que vem depois. Alguns formatos dão uma prévia de camadas no equipamento ou na interface web. Trabalhe com a confirmação que seu conjunto oferece e mantenha o teste físico pequeno. Esse teste detecta também situações em que o fatiador colocou o evento no lugar certo, mas o firmware não se comportou como você esperava.
+
+## Separe a pausa da troca automática de filamento
+
+O OrcaSlicer tem opções de pausa, troca de material e configurações de múltiplos filamentos que podem produzir efeitos diferentes. Para um único bico na troca manual, escolha o fluxo que usa a rotina de pausa do seu equipamento. A opção que mostra várias cores na prévia pode vir acompanhada de troca automática ou de operações para outro perfil. Abra a configuração de G-code da máquina e veja o campo que o OrcaSlicer usa para pausa. Consulte o manual ou o perfil oficial da impressora para confirmar o comportamento esperado. [OrcaSlicer, Pause G-code](https://github.com/orcaslicer/orcaslicer/wiki/printer_machine_gcode)
+
+A existência de um comando em exemplos de outra marca não garante compatibilidade com seu firmware. M600, por exemplo, depende do suporte da implementação e do equipamento. Em um ambiente Klipper, as ações de pausa e retomada dependem da configuração e das macros locais. A escolha costuma ser mais direta quando se usa o perfil oficial e a rotina já testada de pausar pelo painel. Para pausar no arquivo, ainda é preciso confirmar se o método de envio e o perfil usam essa mesma rotina. O teste deve mostrar que a impressão para, fica retomável e aceita a troca como o manual orienta. [Prusa, exemplo de troca com M600](https://help.prusa3d.com/article/color-change_1687) · [Klipper, configuração de pausa e retomada](https://www.klipper3d.org/Config_Reference.html#pause_resume)
+
+Tome cuidado com mudanças no lugar de estacionamento do bico, no controle de temperatura ou na posição de retomada. Se a pausa deixa o bico sobre a peça, pode surgir uma marca antes de você trocar o carretel. O perfil adequado e a rotina do fabricante devem tratar onde o cabeçote vai ficar e como o calor será gerenciado. No teste, veja se você consegue usar os controles de carga e descarga com o movimento previsto. Mantenha mãos, roupas e ferramentas afastadas de superfícies quentes e do trajeto do cabeçote. Observe a retomada antes de se afastar.
+
+## Duas cores de PLA para testar contraste
+
+O PLA Voolt3D Premium preto de 1 kg, diâmetro 1,75 mm, é uma opção de cor de base para uma placa pequena. Escolha conforme a compatibilidade da sua impressora e do caminho de filamento. O preto costuma formar uma referência escura fácil de reconhecer durante a purga quando a segunda cor é clara ou viva. Confira no anúncio o diâmetro, peso e tipo da linha. PLA com efeito especial, por exemplo, pode ter outra aparência e pedir outro perfil. Se já tem PLA preto adequado e seco, aproveite o carretel no teste e compre reposição conforme o consumo.
+
+![Voolt3D Filamento PLA Preto 1 kg 1,75 mm Nacional](/images/produtos/voolt3d-pla-preto.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B0B6W9XP4J?tag=nerdcaseiro-20" source="imprimir-letras-duas-cores-pausa-orcaslicer" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/2YrTcdb" source="imprimir-letras-duas-cores-pausa-orcaslicer" />
+
+O PLA Voolt3D laranja de 1 kg, diâmetro 1,75 mm, dá uma combinação de contraste com o preto, especialmente se a placa vai ficar perto do leitor. Depois de purgar, compare a aparência da primeira camada laranja e da última. Material escuro residual pode marcar a primeira volta das letras e diminuir a nitidez. Faça o ensaio com as duas cores reais para saber quanta purga sua rotina de troca precisa. Cada carretel vem com instruções próprias. Começar com materiais da mesma família e configurações previamente validadas para os dois reduz variáveis no teste.
+
+![Voolt3D Filamento PLA Laranja 1kg 1,75mm](/images/produtos/voolt3d-pla-laranja.webp)
+
+<AffiliateButton store="amazon" href="https://www.amazon.com.br/dp/B09HMYPXWM?tag=nerdcaseiro-20" source="imprimir-letras-duas-cores-pausa-orcaslicer" />
+
+<AffiliateButton store="mercadolivre" href="https://meli.la/2PS4Lap" source="imprimir-letras-duas-cores-pausa-orcaslicer" />
+
+A direção das cores muda o que você percebe. Se usa laranja na base e preto no texto, procure vestígios de laranja durante a purga e veja como o contraste fica sob a iluminação que usará no local. Se usa preto na base e laranja acima, passe tempo suficiente na purga permitida pela impressora para a cor clarear. Quando a placa vai a uma gaveta ou porta, observe a amostra no ângulo de leitura real. Luz lateral reflete nas superfícies e pode evidenciar rugas ou marcas da retomada mais que a iluminação uniforme da bancada.
+
+## Faça um cartão de teste com duas ou três letras
+
+Modele uma amostra de poucos centímetros com a mesma base, altura de texto, bico e perfil que usar na peça final. Inclua pelo menos um traço estreito, uma área arredondada e uma separação entre letras. Na prévia, procure o último topo da base e a camada que inicia o texto. Insira a pausa e exporte para o método de envio usado no dia a dia. Anote em qual altura você pretende executar a troca, e se ficou algum elemento acima do plano que também será impresso na segunda cor. A amostra deve imitar o problema de desenho, além de verificar se a impressora para.
+
+Enquanto o cartão imprime, prepare o segundo carretel com folga de acesso e corte ou ponta conforme orientação do fabricante. Deixe onde pode manusear sem tocar partes quentes nem interferir com o movimento. Quando a pausa acontecer, veja se a máquina está parada no ponto esperado e se o painel mostra o estado de impressão retomável. Confira visualmente se a base foi concluída. Se uma linha do texto já apareceu na primeira cor, registre e termine apenas o que precisa para aprender com o teste. Na próxima tentativa, antecipe o evento de troca de acordo com a prévia e com o que o arquivo realmente executou.
+
+Depois da troca, acompanhe a primeira camada de letras até ela terminar. Se um trecho parece misturado, veja como a cor saiu durante a purga. Se há falhas de material ao iniciar, confira carregamento e priming previsto pelo equipamento. Se o texto sai deslocado, revise se a impressão ou os eixos se moveram de forma inesperada durante a pausa. Compare o cartão com o desenho e escreva onde ocorreu o problema. Uma alteração por vez dá mais informação para reconhecer a causa no segundo ensaio. Faça outro cartão antes da placa longa se tiver mudado posição, perfil ou procedimento.
+
+## Troque o filamento e observe o retorno da impressão
+
+No momento da pausa, siga o procedimento de descarregar e carregar pelo painel ou pela interface prevista na sua máquina. Alguns modelos oferecem funções de troca durante a pausa. Outros pedem uma sequência específica de carregamento no menu. Espere a temperatura apropriada para a operação conforme as instruções do fabricante e perfis dos carretéis. Durante a purga, mantenha o resíduo afastado da peça, com o procedimento previsto pela impressora. Observe a saída até ficar uniforme na cor nova. Verifique a posição do fio do carretel e se o caminho está livre antes de mandar retomar.
+
+Quando retomar, deixe o equipamento completar o movimento previsto sem empurrar o cabeçote com a mão. Veja de onde a impressão começa e se a primeira linha se assenta sem arrastar resíduo para cima da placa. Em alguns equipamentos, uma borda próxima ou uma limpeza inicial prevista na rotina ajuda no começo. Faça apenas o que o fabricante ou o perfil descrevem para sua pausa. Se a máquina exige uma troca que você já treinou pelo menu, pratique essa sequência no ensaio antes de confiar num arquivo com uma troca distante no tempo.
+
+Se a pausa ficar longa, a peça pode perder aderência conforme a mesa e o ambiente mudam. A impressão também pode entrar em estado de espera ou perder a condição necessária à retomada, conforme a configuração. Planeje estar presente perto da hora indicada pelo fatiador, com carretel e acesso prontos. Se a mesma placa tem fundo muito grande, verifique a aderência inicial e o comportamento das bordas antes de chegar à troca. Uma amostra pequena confirma o procedimento básico, enquanto a peça inteira ainda precisa de atenção ao tamanho e à estabilidade que sua impressora oferece.
+
+## Corrija pelo que apareceu na placa
+
+Quando a base tem uma faixa da segunda cor, compare a altura escolhida com a última camada que ainda imprime fundo. A pausa pode ter ocorrido cedo para o seu desenho. Se o pé das letras aparece na cor antiga, veja se a máquina começou o texto antes de pausar. As duas observações ajudam a relacionar a geometria e o momento que o arquivo executa. Em alguns casos, a melhor correção é simplificar o desenho. Uma base com bisel alto que aparece até a altura das letras cria uma região em que ambas as partes precisam de cor na mesma camada, o que muda o método necessário.
+
+Quando as letras ficam pouco legíveis mesmo com a divisão limpa, compare largura de traço, altura e cor em outro ângulo. Se partes internas de uma letra fecharam já na prévia, ajuste a fonte ou o tamanho e fatie de novo. Se a prévia está limpa e apenas o físico saiu borrado, examine qualidade de extrusão, temperatura apropriada e se houve resíduo da troca. As letras podem precisar de mais altura para projetar sombra sob luz lateral ou de uma face maior para o contraste aparecer de longe. O cartão de teste permite trocar uma dessas condições e comparar.
+
+Quando o bico volta com uma gota que arranha a placa ou suja a letra, inspecione o processo de purga e o local em que a máquina parou. Faça a revisão pela sequência física dos movimentos. Se o problema foi um fio pendurado, confira o método de retirada recomendado com a máquina parada na posição de troca. Se foi uma mudança de alinhamento, confirme que a mesa e o cabeçote permaneceram livres de toque e que a rotina de pausa preservou a coordenada. A documentação da impressora e os registros do teste orientam a mudança antes de mexer em macros ou em comandos.
+
+## Organize mais de uma placa no mesmo prato
+
+Se pretende aproveitar a mesa para duas etiquetas, confirme na prévia o modo de sequência de impressão. Quando a máquina imprime objetos alternadamente por camada, todas as etiquetas precisam chegar juntas à fronteira entre base e letras para que uma pausa global funcione. Use a mesma altura de base e veja se o fatiador colocou as duas peças apoiadas na mesma altura. Um pequeno rebaixo ou uma base mais espessa em uma delas pode deslocar a troca. Examine a camada imediatamente anterior e a seguinte com as duas peças visíveis na tela.
+
+Na sequência por objeto, a impressora pode terminar a primeira placa antes de começar a segunda. Uma única troca durante o trabalho pode então deixar o início do segundo objeto na cor usada para o texto do primeiro. Planeje a sequência com o suporte que o perfil e a impressora oferecem. Se for seu primeiro teste ou se as placas têm geometrias diferentes, produza cada uma em um arquivo que você consiga conferir separadamente. Isso também simplifica a purga, porque cada execução inicia com a cor de base que você preparou.
+
+Quando repetir uma etiqueta já validada, confira se mudou a escala do modelo, inclusive no eixo vertical. Uma alteração de tamanho que parece afetar só a largura pode mover a altura de início do texto se a escala estiver uniforme no fatiador. Reencontre a fronteira pela prévia antes de usar a configuração antiga.
+
+## Guarde uma configuração reproduzível
+
+Anote versão do fatiador, perfil de máquina, tipo de bico, altura de camada, ponto de troca e materiais. Se você mudar a altura da placa ou a orientação no prato, descubra de novo a fronteira das cores. A camada indicada no cartão funciona como evidência para aquele exemplo e perfil. Se vai imprimir mais de uma placa ao mesmo tempo, confirme que estão orientadas de forma equivalente e têm a mesma altura de troca. Com bases de alturas diferentes na mesma mesa, uma única pausa pode pintar parte do fundo de uma placa enquanto começa o texto de outra.
+
+Para a placa final, conserve o teste bem-sucedido como referência. Compare os contornos visíveis na prévia e deixe programado um único ponto de troca se toda a geometria foi pensada para duas cores por altura. Mantenha os carretéis identificados para evitar chegar à pausa com a cor errada. Ao terminar, leia as letras no local onde a peça será usada. Se cor e contorno aparecem como desejado, guarde também a amostra. Ela deixa fácil repetir a combinação para outras etiquetas, com o procedimento de pausa e retomada que já funcionou na sua máquina.
+
+## Perguntas frequentes
+
+### Dá para fazer letras de duas cores sem sistema automático de filamento?
+
+Sim, quando a troca pode ocorrer por altura. Faça uma base plana e letras em relevo que comecem depois do ponto de pausa.
+
+### Em qual camada devo adicionar a pausa?
+
+Identifique na prévia a primeira camada que deve sair na nova cor. Confirme no arquivo ou num cartão de teste que a pausa ocorre antes de essa parte ser impressa.
+
+### Posso usar M600 em toda impressora?
+
+O suporte depende do firmware e da configuração. Verifique a rotina de pausa e troca indicada para o seu modelo e teste numa peça pequena.
+
+### Como evitar manchas da primeira cor?
+
+Durante a troca, purgue de acordo com o manual até a nova cor sair uniforme. Acompanhe a primeira linha após a retomada.
+
+### É possível usar duas cores na mesma camada com uma só pausa?
+
+Uma pausa global troca o filamento para todas as trajetórias seguintes. Distribuir cores em regiões da mesma altura exige outro fluxo e pode demandar trocas adicionais.
