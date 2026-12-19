@@ -1,6 +1,8 @@
 # Canonical domain: www e http → https://nerdcaseiro.com.br
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Link antigo do guia de tomadas inteligentes.
+  RewriteRule ^posts/melhores-tomadas-inteligentes-wifi-casa/?$ https://nerdcaseiro.com.br/posts/melhores-plugues-tomadas-inteligentes/ [R=301,L]
   # www → não-www (mantém https)
   RewriteCond %{HTTP_HOST} ^www\.nerdcaseiro\.com\.br$ [NC]
   RewriteRule ^(.*)$ https://nerdcaseiro.com.br/$1 [R=301,L]
